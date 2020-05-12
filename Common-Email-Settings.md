@@ -12,7 +12,7 @@ Reference: [**Here**](https://help.yahoo.com/kb/sln4075.html)
 
 
 ***
-# Hotmail/Outlook.com/Live.com
+# Hotmail/Outlook/Live
 
 Nothing special is required to setup a Yahoo Mail account in this component, just enter your username (your Outlook/Hotmail/Live Email address) and password as normal.
 
