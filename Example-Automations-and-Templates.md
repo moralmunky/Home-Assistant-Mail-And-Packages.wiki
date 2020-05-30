@@ -1,3 +1,11 @@
+# Automations
+WIP
+***
+
+# Lovelace
+WIP
+***
+
 # Sensors
 Deliveries Summary Template contributed by @FuzzyMistborn
 ```
@@ -89,11 +97,3 @@ Deliveries Summary Template contributed by @FuzzyMistborn
             {%- endmacro %}
           {{deliveries_sentence()}}
 ```
-
-***
-# Automations
-WIP
-***
-
-# Lovelace
-WIP
