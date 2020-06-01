@@ -54,6 +54,8 @@ Send notifications (from ReadMe)
 
 # Lovelace
 
+A few options here as provided by the community:
+
 Option 1 (requires [vertical stack in card custom card](https://github.com/ofekashery/vertical-stack-in-card))
 ```
 - type: custom:vertical-stack-in-card
@@ -152,8 +154,8 @@ Option 3 (no custom card required)
   type: vertical-stack
 ```
 ***
-
 # Sensors
+
 Deliveries Summary Template contributed by @FuzzyMistborn
 ```
   - platform: template
@@ -244,8 +246,9 @@ Deliveries Summary Template contributed by @FuzzyMistborn
             {%- endmacro %}
           {{deliveries_sentence()}}
 ```
+### Local file camera
 
-Local file camera
+Note: The local file camera reloads the file after 10 seconds. If the gif is longer than 10 seconds not all mail with be shown. Please use a [picture entity card](https://www.home-assistant.io/lovelace/picture-entity/) with the camera view set to live.
 ```
   - platform: local_file
     file_path: <IMAGE OUTPUT DIRECTORY FROM CONFIGURATION>/mail_today.gif
