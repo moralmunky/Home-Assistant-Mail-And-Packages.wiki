@@ -1,9 +1,156 @@
 # Automations
-WIP
+
+Auto update camera image
+```
+- alias: 'Update USPS Mail Camera'
+  trigger:
+    - platform: state
+      entity_id: sensor.mail_usps_mail
+
+  action:
+    - service: local_file.update_file_path
+      data_template:
+        entity_id: camera.mail_usps
+        file_path: >
+          {% if state_attr('sensor.mail_usps_mail','image') == None  %}
+          <CONFIG DIRECTORY>/custom_components/mail_and_packages/mail_none.gif
+          {% else %}
+          <IMAGE OUTPUT PATH IN SETTINGS>/{{ state_attr('sensor.mail_usps_mail','image') }}
+          {% endif %}
+```
+
+Send notifications (from ReadMe)
+```
+- alias: "Mail Notif - Mail Delieveries"
+  initial_state: 'on'
+  trigger:
+  #Trigger if mail or packages get updated
+    - platform: state
+      entity_id: sensor.mail_usps_mail
+    - platform: state
+      entity_id: sensor.mail_usps_delivering
+  #send only if mail or packages are more than 0
+  condition:
+    - condition: or
+      conditions:
+        - condition: template
+          value_template: "{{ states('sensor.mail_usps_mail') | int > 0 }}"
+        - condition: template
+          value_template: "{{ states('sensor.mail_usps_delivering') | int > 0 }}"
+  action:
+    - service: notify.YOUR_NOTIFY_METHOD
+      data_template:
+        title: "*Today's Mail and Packages*"
+        message: "{{ states('sensor.mail_deliveries_message')}}"
+    - service: notify.YOUR_NOTIFY_METHOD
+      data:
+        message: "Here is the mail"
+        data:
+          document:
+            file: "PATH_TO_FILE/mail_today.gif"
+```
+
 ***
 
 # Lovelace
-WIP
+
+Option 1 (requires [vertical stack in card custom card](https://github.com/ofekashery/vertical-stack-in-card))
+```
+- type: custom:vertical-stack-in-card
+      title: Mail & Package Tracking
+      cards:
+        - aspect_ratio: 50%
+          camera_view: live
+          entity: camera.mail_usps
+          name: Mail
+          type: picture-entity
+        - type: entity-filter
+          state_filter:
+            - operator: ">"
+              value: '0'
+          entities:
+           - entity: sensor.mail_usps_mail
+             name: "Today's Mail"
+           - entity: sensor.mail_packages_in_transit
+             name: "Today's Package Delivery"
+           - entity: sensor.mail_usps_delivering
+             icon: 'mdi:package-variant-closed'
+             name: USPS
+           - entity: sensor.mail_fedex_delivering
+             icon: 'mdi:package-variant-closed'
+             name: FedEx
+           - entity: sensor.mail_ups_delivering
+             icon: 'mdi:package-variant-closed'
+             name: UPS
+           - entity: sensor.mail_updated
+             state_filter:
+               - operator: "regex"
+                 value: 20
+```
+Option 2 (also requires vertical stack in card)
+```
+cards:
+  - cards: null
+    entities:
+      - entity: sensor.mail_usps_mail
+        name: Todays USPS Mail
+      - entity: sensor.mail_packages_in_transit
+        name: Todays Package Delivery
+    type: entities
+  - cards: null
+    entities:
+      - entity: sensor.mail_usps_delivering
+        icon: 'mdi:package-variant-closed'
+        name: USPS
+      - entity: sensor.mail_fedex_delivering
+        icon: 'mdi:package-variant-closed'
+        name: FedEx
+      - entity: sensor.mail_ups_delivering
+        icon: 'mdi:package-variant-closed'
+        name: UPS
+    show_header_toggle: false
+    type: glance
+  - aspect_ratio: 50%
+    camera_view: live
+    entity: camera.mail_usps
+    name: Mail
+    type: picture-entity
+  - cards: null
+    entities:
+      - entity: sensor.mail_updated
+    type: entities
+title: Mail & Package Tracking
+type: 'custom:vertical-stack-in-card'
+```
+Option 3 (no custom card required)
+```
+ - cards:
+    - aspect_ratio: 50%
+      camera_view: live
+      entity: camera.mail_usps
+      name: Mail
+      type: picture-entity
+    - entities:
+        - entity: sensor.mail_usps_mail
+          name: USPS Mail
+        - entity: sensor.mail_usps_packages
+          name: USPS Packages
+        - entity: sensor.fedex_packages
+          name: FedEx Packages
+        - sensor.mail_ups_packages
+        - sensor.mail_packages_in_transit
+        - sensor.mail_packages_delivered
+        - entity: sensor.mail_updated
+          state_filter:
+            - operator: regex
+              value: 20
+      state_filter:
+        - operator: '>'
+          value: '0'
+      type: entity-filter
+  title: Mail Today
+  type: vertical-stack
+```
 ***
 
 # Sensors
@@ -96,4 +243,11 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                 {{' '}}will be delivered.
             {%- endmacro %}
           {{deliveries_sentence()}}
+```
+
+Local file camera
+```
+  - platform: local_file
+    file_path: <IMAGE OUTPUT DIRECTORY FROM CONFIGURATION>/mail_today.gif
+    name: mail_usps
 ```
