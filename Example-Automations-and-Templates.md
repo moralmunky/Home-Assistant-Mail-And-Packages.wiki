@@ -172,15 +172,11 @@ Deliveries Summary Template contributed by @FuzzyMistborn
           {# Deliveries Sentence #}
             {% macro deliveries_sentence() -%}
                   {%- if states("sensor.mail_usps_mail")|int == 0 -%}
-                    No
-                  {%- else -%}
-                    {{states("sensor.mail_usps_mail")|int}}
-                  {%- endif -%}
-                {{' '}} 
-                  {%- if states("sensor.mail_usps_mail")|int <= 1 -%}
-                    mail
-                  {%- else -%}
-                    pieces of mail
+                    No mail
+                  {%- elif states("sensor.mail_usps_mail")|int == 1 -%}
+                    1 piece of mail
+                  {%- elif states("sensor.mail_usps_mail")|int > 1 -%}
+                    {{states("sensor.mail_usps_mail")|int}} pieces of mail
                   {%- endif -%}
                 {{' '}}will be delivered today.{{' '}}
                 {%- if states("sensor.mail_usps_delivering")|int == 0 and states("sensor.mail_fedex_delivering")|int == 0 and states("sensor.mail_ups_delivering")|int == 0 and states("sensor.mail_amazon_packages")|int == 0 -%}
@@ -241,8 +237,8 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                     {%- else -%}
                         {{''}}
                     {%- endif -%}
-                  {%- endif -%}
                 {{' '}}will be delivered.
+                {%- endif -%}
             {%- endmacro %}
           {{deliveries_sentence()}}
 ```
