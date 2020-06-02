@@ -13,9 +13,9 @@ Auto update camera image
         entity_id: camera.mail_usps
         file_path: >
           {% if state_attr('sensor.mail_usps_mail','image') == None  %}
-          <CONFIG DIRECTORY>/custom_components/mail_and_packages/mail_none.gif
+               <CONFIG DIRECTORY>/custom_components/mail_and_packages/mail_none.gif
           {% else %}
-          <IMAGE OUTPUT PATH IN SETTINGS>/{{ state_attr('sensor.mail_usps_mail','image') }}
+               <IMAGE OUTPUT PATH IN SETTINGS>/{{ state_attr('sensor.mail_usps_mail','image') }}
           {% endif %}
 ```
 
