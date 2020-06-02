@@ -248,7 +248,9 @@ Deliveries Summary Template contributed by @FuzzyMistborn
 ```
 ### Local file camera
 
-Note: The local file camera reloads the file after 10 seconds. If the gif is longer than 10 seconds not all mail with be shown. Please use a [picture entity card](https://www.home-assistant.io/lovelace/picture-entity/) with the camera view set to live.
+Note: The local file camera reloads the file after 10 seconds. If the gif is longer than 10 seconds not all mail with be shown. Please use a [picture entity card](https://www.home-assistant.io/lovelace/picture-entity/) with the camera view set to live. 
+
+Also if you leave the random file name turned on you'll need the '[Update USPS Camera Image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Example-Automations-and-Templates#automations)' automation from above.
 ```
   - platform: local_file
     file_path: <IMAGE OUTPUT DIRECTORY FROM CONFIGURATION>/mail_today.gif
