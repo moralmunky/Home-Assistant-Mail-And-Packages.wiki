@@ -43,11 +43,11 @@ Send notifications (from ReadMe)
         title: "*Today's Mail and Packages*"
         message: "{{ states('sensor.mail_deliveries_message')}}"
     - service: notify.YOUR_NOTIFY_METHOD
-      data:
+      data_template:
         message: "Here is the mail"
         data:
           document:
-            file: "PATH_TO_FILE/mail_today.gif"
+            file: "<IMAGE OUTPUT PATH IN SETTINGS>/{{ state_attr('sensor.mail_usps_mail','image') }}"
 ```
 
 ***
