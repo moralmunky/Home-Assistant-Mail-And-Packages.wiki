@@ -1,3 +1,7 @@
+## First please check the [configuration and setup information](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/blob/master/info.md#configuration) from info.md.
+
+***
+
 # GMail
 
 Please note if you are using GMail for this you will need to setup an ```App Password``` in order for this to work.
