@@ -179,7 +179,7 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                     {{states("sensor.mail_usps_mail")|int}} pieces of mail
                   {%- endif -%}
                 {{' '}}will be delivered today.{{' '}}
-                {%- if states("sensor.mail_usps_delivering")|int == 0 and states("sensor.mail_fedex_delivering")|int == 0 and states("sensor.mail_ups_delivering")|int == 0 and states("sensor.mail_amazon_packages")|int == 0 -%}
+                {%- if states("sensor.mail_usps_delivering")|int == 0 and states("sensor.mail_fedex_delivering")|int == 0 and states("sensor.mail_ups_delivering")|int == 0 -%}
                   No packages will be delivered today.
                 {%- else -%}
                   {%- if states("sensor.mail_usps_delivering")|int > 0 -%}
@@ -192,7 +192,7 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                     {%- else -%}
                         {{''}}
                     {%- endif -%}
-                  {%- if states("sensor.mail_fedex_delivering")|int > 0 or states("sensor.mail_ups_delivering")|int > 0 or states("sensor.mail_amazon_packages")|int > 0-%}
+                  {%- if states("sensor.mail_usps_delivering")|int > 0 and states("sensor.mail_fedex_delivering")|int > 0 -%}
                       {{' and '}}
                     {%- else -%}
                         {{''}}
@@ -207,7 +207,7 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                     {%- else -%}
                         {{''}}
                     {%- endif -%}
-                  {%- if states("sensor.mail_ups_delivering")|int > 0 or states("sensor.mail_amazon_packages")|int > 0 -%}
+                  {%- if (states("sensor.mail_usps_delivering")|int > 0 or states("sensor.mail_fedex_delivering")|int > 0) and states("sensor.mail_ups_delivering")|int > 0 -%}
                       {{' and '}}
                     {%- else -%}
                         {{''}}
@@ -222,7 +222,7 @@ Deliveries Summary Template contributed by @FuzzyMistborn
                     {%- else -%}
                         {{''}}
                     {%- endif -%}
-                  {%- if states("sensor.mail_amazon_packages")|int > 0 -%}
+                  {%- if (states("sensor.mail_usps_delivering")|int > 0 or states("sensor.mail_fedex_delivering")|int > 0 or states("sensor.mail_ups_delivering")|int > 0) and states("sensor.mail_amazon_packages")|int > 0 -%}
                       {{' and '}}
                     {%- else -%}
                         {{''}}
