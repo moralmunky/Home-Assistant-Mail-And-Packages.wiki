@@ -1,3 +1,6 @@
+## Re-configuration
+If you for some reason need to modify your settings instead of removing the integration and re-adding. Use the ```Options``` button to re-configure the settings.
+
 ## Configuration
 Once you have finished installing through [HACS or manually](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages#installation) go into ```Configuration -> Integration``` select the ```+```and add the ```Mail And Packages``` integration. You first be prompted to input your mail server settings and then additonal settings.
 
