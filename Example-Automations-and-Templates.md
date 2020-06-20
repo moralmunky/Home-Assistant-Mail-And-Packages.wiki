@@ -98,9 +98,9 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
     - condition: or
       conditions:
         - condition: template
-          value_template: "{{ states('sensor.mail_usps_mail') | int > 0 }}"
+          value_template: "{{ (as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_mail.last_changed)) < 15 }}"
         - condition: template
-          value_template: "{{ states('sensor.mail_usps_delivering') | int > 0 }}"
+          value_template: "{{ (as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_delivering.last_changed)) < 15 }}"
   action:
     - service: notify.YOUR_NOTIFY_METHOD
       data_template:
