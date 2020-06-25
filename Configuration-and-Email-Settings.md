@@ -1,3 +1,8 @@
+## Checking multiple email boxes
+
+In order to check multiple email boxes just add the integration again with the credentials for the additional mail provider you are using. This will create another set of sensors for you that will update based on those emails.
+
+***
 ## Re-configuration
 If you for some reason need to modify your settings instead of removing the integration and re-adding. Go into ```Configuration -> Integration``` select the ```Options``` button on ```Mail And Packages``` to re-configure the settings.
 
