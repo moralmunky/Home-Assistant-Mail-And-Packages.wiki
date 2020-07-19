@@ -84,7 +84,7 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
     name: mail_usps
 ```
 
-Automation if you turn on the random file names, to refresh the camera's file.
+Automation if you turn on the random file names, to refresh the camera's file. Also good for just refreshing the image.
 ```
 - alias: "Update USPS Mail Camera"
   trigger:
