@@ -19,14 +19,14 @@ Shipper | Email | Subject | Body Text | Tracking Number
 USPS | USPSInformedDelivery@usps.gov|Informed Delivery Daily Digest|none|n/a
 USPS | auto-reply@usps.com|Expected Delivery on|out for delivery|Subject
 USPS | auto-reply@usps.com|Item Delivered|none|n/a
-UPS | mcinfo@ups.com|UPS Update: Package Scheduled for Delivery Today|"Tracking Number"|Body / Subject
-UPS | mcinfo@ups.com|UPS Update: Follow Your Delivery on a Live Map|"Tracking Number"|Body / Subject
+UPS | mcinfo@ups.com|UPS Update: Package Scheduled for Delivery Today|Tracking Number|Body / Subject
+UPS | mcinfo@ups.com|UPS Update: Follow Your Delivery on a Live Map|Tracking Number|Body / Subject
 UPS | mcinfo@ups.com|Your UPS Package was delivered|none|n/a
 FEDEX | TrackingUpdates@fedex.com |Delivery scheduled for today|none|n/a
 FEDEX | TrackingUpdates@fedex.com |Your package is scheduled for delivery today|none|Subject
 FEDEX | TrackingUpdates@fedex.com |Your package has been delivered|none|n/a
-Amazon |shipment-tracking@amazon.com|none|"will arrive:"|Subject
-Amazon |shipment-tracking@amazon.ca|none|"will arrive:"|Subject
-DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |"scheduled for delivery TODAY" |Body
-DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |"has been delivered" |n/a
+Amazon |shipment-tracking@amazon.com|none|will arrive:|Subject
+Amazon |shipment-tracking@amazon.ca|none|will arrive:|Subject
+DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |scheduled for delivery TODAY |Body
+DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |has been delivered |n/a
 
