@@ -25,5 +25,5 @@ UPS | mcinfo@ups.com|Your UPS Package was delivered|none
 FEDEX | TrackingUpdates@fedex.com |Delivery scheduled for today|none
 FEDEX | TrackingUpdates@fedex.com |Your package is scheduled for delivery today|none
 FEDEX | TrackingUpdates@fedex.com |Your package has been delivered|none
-Amazon |shipment-tracking@amazon.com|none|regex order numbers
-Amazon |shipment-tracking@amazon.ca|none |regex order numbers
+Amazon |shipment-tracking@amazon.com|regex order numbers |"will arrive:"
+Amazon |shipment-tracking@amazon.ca|regex order numbers |"will arrive:"
