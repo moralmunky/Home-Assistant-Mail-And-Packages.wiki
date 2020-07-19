@@ -1,5 +1,5 @@
 ## Delivery Summary Text Sensor Template (example)
-Use the following to create a sensor with summary text describing the state of your deliveries that can be used in your Lovelace cards or in notifications. Add to the ```sensor:``` portion of the configuartion.yaml.
+Use the following to create a sensor with summary text describing the state of your deliveries that can be used in your Lovelace cards or in notifications. Add to the `sensor:` portion of the `configuartion.yaml`.
 ```
 - platform: template
   sensors:
