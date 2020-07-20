@@ -1,12 +1,12 @@
-##Installation
+# Installation
 
-#HACS (Recommended)
+## HACS (Recommended)
 
 Have HACS installed, this will allow you to easily update
 Add https://github.com/moralmunky/Home-Assistant-Mail-And-Packages as a custom repository and Type: Integration
 Click install under "Mail and Packages", restart your instance.
 
-#Manual Installation
+## Manual Installation
 
 Download this repository as a ZIP (green button, top right) and unzip the archive
 Copy the mail_and_packages folder inside the custom_components folder to the Home Assistant /<config path>/custom_components/ directory
