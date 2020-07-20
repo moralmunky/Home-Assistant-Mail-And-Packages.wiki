@@ -117,9 +117,9 @@ Automation if you turn on the random file names, to refresh the camera's file. A
     - condition: or
       conditions:
         - condition: template
-          value_template: "{{ (as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_mail.last_changed)) < 15 }}"
+          value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_mail.last_changed)) < 15 and sensor.mail_usps_mail > 0) }}"
         - condition: template
-          value_template: "{{ (as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_delivering.last_changed)) < 15 }}"
+          value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_packages_in_transit.last_changed)) < 15 and sensor.mail_packages_in_transit > 0) }}"
   action:
     - service: notify.YOUR_NOTIFY_METHOD
       data_template:
