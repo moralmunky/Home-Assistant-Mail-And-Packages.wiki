@@ -8,12 +8,12 @@ Click install under "Mail and Packages", restart your instance.
 
 ## Manual Installation
 
-Download this repository as a ZIP (green button, top right) and unzip the archive
-Copy the mail_and_packages folder inside the custom_components folder to the Home Assistant /<config path>/custom_components/ directory
-You may need to create the custom_components in your Home Assistant installation folder if it does not exist
-On Home Assistant (formerly Hass.io) and Home Assistant Container the final location should be /config/custom_components/mail_and_packages
-On Home Assistant Supervised, Home Assistant Core, and Hassbian the final location should be /home/homeassistant/.homeassistant/custom_components/mail_and_packages
-Restart your instance.
+1. Download this repository as a ZIP (green button, top right) and unzip the archive
+1. Copy the mail_and_packages folder inside the custom_components folder to the Home Assistant /<config path>/custom_components/ directory
+> 1. You may need to create the custom_components in your Home Assistant installation folder if it does not exist
+> 1. On Home Assistant (formerly Hass.io) and Home Assistant Container the final location should be /config/custom_components/mail_and_packages
+> 1. On Home Assistant Supervised, Home Assistant Core, and Hassbian the final location should be /home/homeassistant/.homeassistant/custom_components/mail_and_packages
+1. Restart your instance.
 
 ## Checking multiple email boxes
 
