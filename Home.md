@@ -32,7 +32,7 @@ Amazon UK |shipment-tracking@amazon.co.uk|none|will arrive:|Subject
 Amazon India |shipment-tracking@amazon.in|none|will arrive:|Subject
 DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |scheduled for delivery TODAY |Body
 DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |has been delivered |n/a
-Canada Post | donotreply@canadapost.postescanada.ca | Delivery Notification| n/a
+Canada Post | donotreply@canadapost.postescanada.ca | Delivery Notification| n/a| n/a
 
 #### Amazon
 
