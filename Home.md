@@ -25,8 +25,17 @@ UPS | mcinfo@ups.com|Your UPS Package was delivered|none|n/a
 FEDEX | TrackingUpdates@fedex.com |Delivery scheduled for today|none|n/a
 FEDEX | TrackingUpdates@fedex.com |Your package is scheduled for delivery today|none|Subject
 FEDEX | TrackingUpdates@fedex.com |Your package has been delivered|none|n/a
-Amazon |shipment-tracking@amazon.com|none|will arrive:|Subject
-Amazon |shipment-tracking@amazon.ca|none|will arrive:|Subject
+Amazon USA |shipment-tracking@amazon.com|none|will arrive:|Subject
+Amazon USA |order-update@amazon.com|none|Delivered: Your|Subject
+Amazon Canada |shipment-tracking@amazon.ca|none|will arrive:|Subject
+Amazon UK |shipment-tracking@amazon.co.uk|none|will arrive:|Subject
+Amazon India |shipment-tracking@amazon.in|none|will arrive:|Subject
 DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |scheduled for delivery TODAY |Body
 DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |has been delivered |n/a
+Canada Post | donotreply@canadapost.postescanada.ca | Delivery Notification| n/a
 
+#### Amazon
+
+Amazon uses a several of the shippers listed above a long with their own contractor delivery crew. When amazon ships through an outside carrier the integration will pick those emails and display the count through that shippers sensors. When Amazon ships through an internal contractor they provide a shipping notification with the body text "will arrive:" about 2 or 3 days before they expect it to be delivered.
+
+The integration scans for these emails the current day and previous 2 days. If the "deliver by:" date matches the current day the value is increased by 1. Amazon now provides a delivered notification* for internal contractor deliveries. These emails are searched for in the current day only the same way the other shipper delivered emails are counted.
