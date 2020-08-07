@@ -12,6 +12,10 @@
    * On Home Assistant Supervised, Home Assistant Core, and Hassbian the final location should be `/home/homeassistant/.homeassistant/custom_components/mail_and_packages`
 3. Restart your instance.
 
+### Note
+
+If the integration does not show up, refresh the `Integrations` page.
+
 ## Checking multiple email boxes
 
 In order to check multiple email boxes just add the integration again with the credentials for the additional mail provider you are using. This will create another set of sensors for you that will update based on those emails.
