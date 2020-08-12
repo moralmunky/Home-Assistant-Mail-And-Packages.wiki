@@ -1,8 +1,25 @@
+### Uninstalling/Reinstalling
+
+If you are attempting to troubleshoot and want to uninstall and reinstall the component please follow these steps:
+
+1. Remove the Integration from the Integrations menu in Home Assistant
+2. Open HACS
+3. Click Integrations
+4. Click the 3 dots for the `Mail and Packages` integration
+5. Select `Reinstall`
+6. Go back to the Integrations menu and re-add the Integration
+
+Removing the integration should clear any configuration data from inside the `core.config_entries` file making for a clean reinstall.
+
+<hr>
+
 ### My packages are not being detected?
 
 Make sure the folder selected is where your USPS/UPS/FedEx emails are going into. Also keep in mind only packages that are "out for delivery" will be counted.
 
 The default folder is "INBOX" if you are not filtering your email use this option.
+
+<hr>
 
 ### Enable Debugging
 
