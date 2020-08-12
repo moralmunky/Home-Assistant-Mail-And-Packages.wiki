@@ -2,7 +2,7 @@
 
 If you are attempting to troubleshoot and want to uninstall and reinstall the component please follow these steps:
 
-1. Remove the Integration from the Integrations menu in Home Assistant
+1. Remove the Integration from the Integrations menu in Home Assistant (you will need to re-enter usernames and passwords)
 2. Open HACS
 3. Click Integrations
 4. Click the 3 dots for the `Mail and Packages` integration
