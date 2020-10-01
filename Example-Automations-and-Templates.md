@@ -186,7 +186,7 @@ Automation if you turn on the random file names, to refresh the camera's file. A
     - platform: state
       entity_id: sensor.mail_usps_mail
     - platform: state
-      entity_id: sensor.mail_usps_delivering
+      entity_id: mail_packages_in_transit
   #send only if mail or packages are more than 0
   condition:
     - condition: or
