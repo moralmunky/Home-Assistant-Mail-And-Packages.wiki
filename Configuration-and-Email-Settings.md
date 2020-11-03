@@ -56,8 +56,13 @@ Please refer to [**this**](https://support.google.com/accounts/answer/185833?hl=
 # Yahoo Mail
 
 Nothing special is required to setup a Yahoo Mail account in this component, just enter your username (your Yahoo Email address) and password as normal.
+If you have 2FA enabled you will need to [generate an app password](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html) as outlined on the Yahoo help pages.
 
-Reference: [**Here**](https://help.yahoo.com/kb/sln4075.html)
+References: 
+
+[**Server Settings**](https://help.yahoo.com/kb/sln4075.html) 
+
+[**App Passwords**](https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html)
 
 
 ***
