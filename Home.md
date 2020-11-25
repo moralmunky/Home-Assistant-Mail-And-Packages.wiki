@@ -16,7 +16,7 @@ From your instance of HASS, the [Mail and Packages integration](https://github.c
 
 Shipper | Email | Subject | Body Text | Tracking Number
 --- | --- | --- | --- | --- |
-USPS | USPSInformedDelivery@usps.gov|Informed Delivery Daily Digest|none|n/a
+USPS | USPSInformeddelivery@informeddelivery.usps.com|Your Daily Digest|none|n/a
 USPS | auto-reply@usps.com|Expected Delivery on|out for delivery|Subject
 USPS | auto-reply@usps.com|Item Delivered|none|n/a
 UPS | mcinfo@ups.com|UPS Update: Package Scheduled for Delivery Today|Tracking Number|Body / Subject
