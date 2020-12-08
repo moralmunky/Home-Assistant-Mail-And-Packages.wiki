@@ -24,11 +24,11 @@ The default folder is "INBOX" if you are not filtering your email use this optio
 ### Enable Debugging
 
 More information may need to be collected, here's how you can enable debugging from your `configuration.yaml` file:
-```
+```yaml
 logger:
   default: warning
    logs:
-     custom_components.mail_and_packages.sensor: debug
+     custom_components.mail_and_packages: debug
 ```
 
 You can also enable debugging while Home Assistant is running from the `Services` tab in the `Developer Tools`.<br/>
