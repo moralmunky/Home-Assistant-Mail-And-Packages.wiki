@@ -34,6 +34,8 @@ DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |scheduled for delivery TODAY 
 DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |has been delivered |n/a
 Canada Post | donotreply@canadapost.postescanada.ca | Delivery Notification| n/a| n/a
 
+Please note this list is _**not**_ a complete listing.
+
 #### Amazon
 
 Amazon uses a several of the shippers listed above a long with their own contractor delivery crew. When amazon ships through an outside carrier the integration will pick those emails and display the count through that shippers sensors. When Amazon ships through an internal contractor they provide a shipping notification with the body text "will arrive:" about 2 or 3 days before they expect it to be delivered.
