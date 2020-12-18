@@ -40,6 +40,4 @@ Amazon uses a several of the shippers listed above a long with their own contrac
 
 The integration scans for these emails the current day and previous 2 days. If the "deliver by:" date matches the current day the value is increased by 1. Amazon now provides a delivered notification* for internal contractor deliveries. These emails are searched for in the current day only the same way the other shipper delivered emails are counted.
 
-Order emails that do not specify a proper date, ie: "tomorrow", will also _**not**_ get counted.
-
 Amazon is not fully integrated into the integrations accumulative sensors.
