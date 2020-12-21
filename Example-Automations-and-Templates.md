@@ -177,6 +177,44 @@ Automation if you turn on the random file names, to refresh the camera's file. A
           /config/www/mail_and_packages/{{ state_attr('sensor.mail_usps_mail','image') }}
           {% endif %}
 ```
+
+### Overlays
+You may want to overlay the camera with some images to make the image a little more fancy here's an example of how to do so with the
+included overlays.
+
+```yaml
+type: picture-elements
+elements:
+  - type: image
+    entity: null
+    camera_image: camera.mail_usps
+    camera_view: live
+    style:
+      top: 50%
+      left: 50%
+      width: 100%
+  - type: image
+    entity: null
+    image: local/mail_and_packages/overlay.png
+    style:
+      top: 50%
+      left: 50%
+      width: 100%
+  - type: image
+    entity: camera.mail_usps
+    image: local/mail_and_packages/vignette.png
+    style:
+      top: 50%
+      left: 50%
+      width: 100%
+image: local/mail_and_packages/white.png
+entity: camera.mail_usps
+tap_action:
+  action: more_info
+hold_action:
+  action: none
+```
+
 ### Notification Automation
 ```yaml
 - alias: "Mail Notif - Mail Delieveries"
