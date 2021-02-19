@@ -8,6 +8,8 @@ The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant
 
 From your instance of HASS, the [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) connects to the email account you supply where your shipment notifications are sent. It reviews at the subject lines of the current day's emails from the shipping companies and counts the subject lines that match known language from the shipping companies about their transit status. For USPS Informed delivery emails, it also downloads the mail images to combine them into a rotating GIF.
 
+The email can not be deleted until the next day. You can have your email filtered into a folder and have the integration watch that folder.
+
 * **All procedures are done locally on your machine.**
 * **No external services are used to process your email.**
 * **No data is sent outside of your local instance of Home Assistant**
