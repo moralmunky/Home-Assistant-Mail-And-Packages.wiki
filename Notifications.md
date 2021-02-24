@@ -6,7 +6,7 @@ Whether you need an internet accessible [GIF](https://github.com/moralmunky/Home
 
 ### [Home Assistant Companion App iOS notification](https://companion.home-assistant.io/docs/notifications/notification-attachments) Example
 
-Requires and internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif)
+Requires an internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif)
 
 ```yaml
   - alias: "Mail Notif - Mail Delieveries GIF"
