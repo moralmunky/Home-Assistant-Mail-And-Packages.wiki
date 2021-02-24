@@ -121,20 +121,12 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
 # Automation
 The image file is generated with a random file name. To keep the camera updated with the correct file name, add the following automations to the ```automation:``` portion of configuration.yaml or recreate it in the GUI.
 ```yaml
-  - alias: "Update USPS Mail Camera Path"
+  - alias: "Update USPS Mail Camera Path on Hass Restart"
     trigger:
       - platform: state
         entity_id: sensor.mail_updated
-    action:
-      - service: local_file.update_file_path
-        data_template:
-          entity_id: camera.mail_usps
-          file_path: "{{ states('sensor.mail_image_system_path') }}"
-
-  - alias: "Update USPS Mail Camera Path on Hass Restart"
-    trigger:
-      platform: homeassistant
-      event: start
+      - platform: homeassistant
+        event: start
     action:
       - service: local_file.update_file_path
         data_template:
