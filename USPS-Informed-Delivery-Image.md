@@ -1,0 +1,1 @@
+# Options for displaying the rotating GIF
