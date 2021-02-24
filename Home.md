@@ -1,8 +1,6 @@
 ## About Mail and Packages integration
 
 The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) creates sensors for supported shippers to show a snapshot of mail and packages that are scheduled to be delivered the current day. It provides a count of in transit and delivered packages that are scheduled to be delivered the current day. It also generates the number of USPS mail pieces and provides a rotating GIF of the USPS provided images of the mail, if available, for the current day.
-<br />
-<br />
 
 ## How it works
 
@@ -14,29 +12,15 @@ The email can not be deleted until the next day. You can have your email filtere
 * **No external services are used to process your email.**
 * **No data is sent outside of your local instance of Home Assistant**
 
-#### Search Terms
+#### Search Term Example
 
-Shipper | Email | Subject | Body Text | Tracking Number
+Shipper | Email Address | Subject Math | Body Text Match | Tracking Number
 --- | --- | --- | --- | --- |
 USPS | USPSInformeddelivery@informeddelivery.usps.com|Your Daily Digest|none|n/a
 USPS | auto-reply@usps.com|Expected Delivery on|out for delivery|Subject
 USPS | auto-reply@usps.com|Item Delivered|none|n/a
-UPS | mcinfo@ups.com|UPS Update: Package Scheduled for Delivery Today|Tracking Number|Body / Subject
-UPS | mcinfo@ups.com|UPS Update: Follow Your Delivery on a Live Map|Tracking Number|Body / Subject
-UPS | mcinfo@ups.com|Your UPS Package was delivered|none|n/a
-FEDEX | TrackingUpdates@fedex.com |Delivery scheduled for today|none|n/a
-FEDEX | TrackingUpdates@fedex.com |Your package is scheduled for delivery today|none|Subject
-FEDEX | TrackingUpdates@fedex.com |Your package has been delivered|none|n/a
-Amazon USA |shipment-tracking@amazon.com|none|will arrive:|Subject
-Amazon USA |order-update@amazon.com|none|Delivered: Your|Subject
-Amazon Canada |shipment-tracking@amazon.ca|none|will arrive:|Subject
-Amazon UK |shipment-tracking@amazon.co.uk|none|will arrive:|Subject
-Amazon India |shipment-tracking@amazon.in|none|will arrive:|Subject
-DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |scheduled for delivery TODAY |Body
-DHL|donotreply_odd@dhl.com|DHL On Demand Delivery |has been delivered |n/a
-Canada Post | donotreply@canadapost.postescanada.ca | Delivery Notification| n/a| n/a
 
-Please note this list is _**not**_ a complete listing.
+Please note this list is _**not**_ a complete listing, please review the [const.py](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/blob/master/custom_components/mail_and_packages/const.py) for the full details.
 
 #### Amazon
 
@@ -44,4 +28,4 @@ Amazon uses a several of the shippers listed above a long with their own contrac
 
 The integration scans for these emails the current day and previous 2 days. If the "deliver by:" date matches the current day the value is increased by 1. Amazon now provides a delivered notification* for internal contractor deliveries. These emails are searched for in the current day only the same way the other shipper delivered emails are counted.
 
-Amazon is not fully integrated into the integrations accumulative sensors.
+**Amazon is not fully integrated into the integrations accumulative sensors.**
