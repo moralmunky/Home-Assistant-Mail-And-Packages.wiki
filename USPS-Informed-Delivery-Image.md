@@ -9,7 +9,7 @@ Requirements:
 
 Where to use it
 * [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
-* iOS and Android notifications
+* [iOS and Android notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments)
 
 ## Option 2: Camera Entity
 A camera entity can be used in various Lovelace cards that display images or cameras. Using a camera entity requires [Local file](https://www.home-assistant.io/integrations/local_file/) camera entity is created and an automation to update the camera with the current file name of the GIF.
