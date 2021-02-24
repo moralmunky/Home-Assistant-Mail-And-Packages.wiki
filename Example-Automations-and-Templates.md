@@ -114,7 +114,7 @@ Use the following to create a sensor with summary text describing the state of y
 You may also want to add a camera to display the image.  Add to the ```camera:``` portion of configuration.yaml. Using the camera requires the `sensor.mail_image_system_path`.
 ```yaml
   - platform: local_file
-    file_path: /<config path>/images/mail_and_packages/mail_today.gif
+    file_path: /<config path>/custom_components/mail_and_packages/mail_none.gif
     name: mail_usps
 ```
 
