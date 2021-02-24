@@ -320,6 +320,7 @@ cards:
 title: Mail & Package Tracking
 type: 'custom:vertical-stack-in-card'
 ```
- ### Option 4: [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card). Use the `sensor.mail_image_url` for the GIF Sensor or the camera entity you created earlier to dimply the USPS Informed Delivery image.
+ ### Option 4: [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card).
+Use the `sensor.mail_image_url` for the GIF Sensor or the camera entity you created earlier to dimply the USPS Informed Delivery image.
  ![Card screenshot](https://raw.githubusercontent.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card/master/img/card-image.png "Card screenshot")
  
