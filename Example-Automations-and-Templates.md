@@ -118,7 +118,8 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
     name: mail_usps
 ```
 
-Automation if you turn on the random file names, to refresh the camera's file. Also good for just refreshing the image.
+#Automation
+The image file is generated with a random file name. To keep the camera updated with the correct file name, add the following automations to the ```automation:``` portion of configuration.yaml or recreate it in the GUI.
 ```yaml
   - alias: "Update USPS Mail Camera Path"
     trigger:
@@ -141,7 +142,7 @@ Automation if you turn on the random file names, to refresh the camera's file. A
           file_path: "{{ states('sensor.mail_image_system_path') }}"
 ```
 
-### Overlays
+### Overlays (Optional)
 You may want to overlay the camera with some images to make the image a little more fancy here's an example of how to do so with the
 included overlays.
 
