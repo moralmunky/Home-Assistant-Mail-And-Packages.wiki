@@ -18,7 +18,7 @@ Where to use it
 Please note that files stored in the www Home Assistant folder are publicly accessible unless you have taken security measures outside of Home Assistant to secure it. For increased security and simplicity the USPS Informed Delivery image name is random by default and no longer has the option to turn it on/off.
 
 ## Option 2: Camera Entity
-A camera entity can be used in various Lovelace cards that display images or cameras. Using a camera entity requires [Local file](https://www.home-assistant.io/integrations/local_file/) camera entity is created and an automation to update the camera with the current file name of the GIF.
+A camera entity can be used in various Lovelace cards that display images or cameras. Using a camera entity requires [Local file](https://www.home-assistant.io/integrations/local_file/) camera entity and an automation to update the camera with the current file name of the GIF are **manually created** .
 
 #### Camera Entity
 Add to the ```camera:``` portion of configuration.yaml.
