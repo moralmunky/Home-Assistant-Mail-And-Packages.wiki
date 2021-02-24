@@ -3,7 +3,7 @@ Jump to: [Getting the image](https://github.com/moralmunky/Home-Assistant-Mail-A
 # Getting the image
 
 ## Option 1: GIF
-Use the `sensor.mail_image_url` for the GIF Sensor supplies the url needed to view your image file.
+Use the `sensor.mail_image_url` in situations where an internet accessible url is needed to view your image file.
 
 Requirements:
 * `Allow external image use` must be checked
@@ -12,6 +12,10 @@ Requirements:
 Where to use it
 * [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
 * [iOS and Android notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments)
+
+#### *Privacy / Security Note
+
+Please note that files stored in the www Home Assistant folder are publicly accessible unless you have taken security measures outside of Home Assistant to secure it. For increased security and simplicity the USPS Informed Delivery image name is random by default and no longer has the option to turn it on/off.
 
 ## Option 2: Camera Entity
 A camera entity can be used in various Lovelace cards that display images or cameras. Using a camera entity requires [Local file](https://www.home-assistant.io/integrations/local_file/) camera entity is created and an automation to update the camera with the current file name of the GIF.
