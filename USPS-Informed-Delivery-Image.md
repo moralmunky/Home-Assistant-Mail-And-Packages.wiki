@@ -1,4 +1,4 @@
-Jump to: [Getting the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#options-for-getting-the-image) | [Displaying the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#options-for-displaying-the-image)
+Jump to: [Getting the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#getting-the-image) | [Displaying the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#displaying-the-image)
 
 # Getting the image
 
