@@ -2,10 +2,12 @@ Notifications can provide the information for the [text summary example](https:/
 
 Home Assistant integrates with several services that allow you to send notification. Please see the documentation for the service you are using for specifics on how to set up a notication.
 
-You may need an internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif).
-You may be able to send an image using the [camera entity](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-2-camera-entity).
+Whether you need an internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif) or a [camera entity](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-2-camera-entity) will depend on the notification service you choose.
 
 ### [Home Assistant Companion App iOS notification](https://companion.home-assistant.io/docs/notifications/notification-attachments) Example
+
+Requires and internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif)
+
 ```yaml
   - alias: "Mail Notif - Mail Delieveries GIF"
     initial_state: true
@@ -26,7 +28,7 @@ You may be able to send an image using the [camera entity](https://github.com/mo
     action:
       - delay: "00:00:20"
       - service: >-
-          notify.{{ states('input_select.notify_select') }}
+          notify.my_phone
         data:
           title: "Mail and Packages"
           message: "{{ states('sensor.mail_deliveries_message')}}"
