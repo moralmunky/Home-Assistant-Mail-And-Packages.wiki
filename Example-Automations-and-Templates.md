@@ -1,17 +1,12 @@
 ## Delivery Summary Text Sensor Template (example)
 Use the following to create a sensor with summary text describing the state of your deliveries that can be used in your Lovelace cards or in notifications. Add to the `sensor:` portion of the `configuartion.yaml`.
 
-### Pre 0.115.x:
+###Option 1
 ```yaml
 - platform: template
   sensors:
     mail_deliveries_message:
       friendly_name: "Deliveries Summary"
-      entity_id: 
-        - sensor.mail_usps_mail
-        - sensor.mail_usps_delivering
-        - sensor.mail_fedex_delivering
-        - sensor.mail_ups_delivering
       value_template: > 
         {# Deliveries Sentence #}
           {% macro deliveries_sentence() -%}
@@ -77,82 +72,46 @@ Use the following to create a sensor with summary text describing the state of y
               {{' '}}in transit.{{' '}}
           {%- endmacro %}
         {{deliveries_sentence()}}
+```
+### Option 2
+```yaml
+  - platform: template
+    sensors:
+      mail_deliveries_message:
+        friendly_name: "Deliveries Summary"
+        value_template: >
+          {# Deliveries Sentence #}
+            {% macro deliveries_sentence() -%}
+                  {%- if states("sensor.mail_usps_mail")|int == 0 -%}
+                    No
+                  {%- else -%}
+                    {{states("sensor.mail_usps_mail")|int}}
+                  {%- endif -%}
+                {{' '}} 
+                  {%- if states("sensor.mail_usps_mail")|int <= 1 -%}
+                    mail
+                  {%- else -%}
+                    pieces of mail
+                  {%- endif -%}
+                {{' '}}will be delivered.{{' '}} 
+                  {%- if states("sensor.mail_packages_in_transit")|int == 0 -%}
+                    No
+                  {%- else -%}
+                    {{states("sensor.mail_packages_in_transit")|int}}
+                  {%- endif -%}
+                {{' '}} 
+                  {%- if states("sensor.mail_packages_in_transit")|int == 1 -%}
+                    package is
+                  {%- else -%}
+                    packages are
+                  {%- endif -%}
+                {{' '}}in transit.{{' '}}
+            {%- endmacro %}
+          {{deliveries_sentence()}}
 ```
 
-### Post 0.115:
-```yaml
-- platform: template
-  sensors:
-    mail_deliveries_message:
-      friendly_name: "Deliveries Summary"
-      value_template: > 
-        {# Deliveries Sentence #}
-          {% macro deliveries_sentence() -%}
-                {%- if states("sensor.mail_usps_mail")|int == 0 -%}
-                  No
-                {%- else -%}
-                  {{states("sensor.mail_usps_mail")|int}}
-                {%- endif -%}
-              {{' '}} 
-                {%- if states("sensor.mail_usps_mail")|int <= 1 -%}
-                  pieces of mail
-                {%- else -%}
-                  pieces of mail
-                {%- endif -%}
-              {{' '}}will be delivered.{{' '}} 
-                {%- if states("sensor.mail_usps_delivering")|int == 0 -%}
-                  No
-                {%- else -%}
-                  {{states("sensor.mail_usps_delivering")|int}}
-                {%- endif -%}
-              {{' '}} 
-                {%- if states("sensor.mail_usps_delivering")|int == 1 -%}
-                  USPS package is
-                {%- else -%}
-                  USPS packages are
-                {%- endif -%}
-              {{' '}}in transit.{{' '}}
-                {%- if states("sensor.mail_fedex_delivering")|int == 0 -%}
-                  No
-                {%- else -%}
-                  {{states("sensor.mail_fedex_delivering")|int}}
-                {%- endif -%}
-              {{' '}} 
-                {%- if states("sensor.mail_fedex_delivering")|int == 1 -%}
-                  FedEx package is
-                {%- else -%}
-                  Fedex packages are
-                {%- endif -%}
-              {{' '}}in transit.{{' '}}
-              {%- if states("sensor.mail_ups_delivering")|int == 0 -%}
-                  No
-                {%- else -%}
-                  {{states("sensor.mail_ups_delivering")|int}}
-                {%- endif -%}
-              {{' '}} 
-                {%- if states("sensor.mail_ups_delivering")|int == 1 -%}
-                  UPS package is
-                {%- else -%}
-                  UPS packages are
-                {%- endif -%}
-              {{' '}}in transit.{{' '}}
-              {%- if states("sensor.mail_amazon_packages")|int == 0 -%}
-                  No
-                {%- else -%}
-                  {{states("sensor.mail_amazon_packages")|int}}
-                {%- endif -%}
-              {{' '}} 
-                {%- if states("sensor.mail_amazon_packages")|int == 1 -%}
-                  Amazon package is
-                {%- else -%}
-                  Amazon packages are
-                {%- endif -%}
-              {{' '}}in transit.{{' '}}
-          {%- endmacro %}
-        {{deliveries_sentence()}}
-```
-### Camera
-You may also want to add a camera to display the image.  Add to the ```camera:``` portion of configuration.yaml.
+# Camera
+You may also want to add a camera to display the image.  Add to the ```camera:``` portion of configuration.yaml. Using the camera requires the `sensor.mail_image_system_path`.
 ```yaml
   - platform: local_file
     file_path: /<config path>/images/mail_and_packages/mail_today.gif
@@ -161,21 +120,25 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
 
 Automation if you turn on the random file names, to refresh the camera's file. Also good for just refreshing the image.
 ```yaml
-- alias: "Update USPS Mail Camera"
-  trigger:
-    - platform: state
-      entity_id: sensor.mail_usps_mail
+  - alias: "Update USPS Mail Camera Path"
+    trigger:
+      - platform: state
+        entity_id: sensor.mail_updated
+    action:
+      - service: local_file.update_file_path
+        data_template:
+          entity_id: camera.mail_usps
+          file_path: "{{ states('sensor.mail_image_system_path') }}"
 
-  action:
-    - service: local_file.update_file_path
-      data_template:
-        entity_id: camera.mail_usps
-        file_path: >
-          {% if state_attr('sensor.mail_usps_mail','image') == None  %}
-          /config/custom_components/mail_and_packages/mail_none.gif
-          {% else %}
-          /config/www/mail_and_packages/{{ state_attr('sensor.mail_usps_mail','image') }}
-          {% endif %}
+  - alias: "Update USPS Mail Camera Path on Hass Restart"
+    trigger:
+      platform: homeassistant
+      event: start
+    action:
+      - service: local_file.update_file_path
+        data_template:
+          entity_id: camera.mail_usps
+          file_path: "{{ states('sensor.mail_image_system_path') }}"
 ```
 
 ### Overlays
@@ -217,33 +180,41 @@ hold_action:
 
 ### Notification Automation
 ```yaml
-- alias: "Mail Notif - Mail Delieveries"
-  initial_state: 'on'
-  trigger:
-  #Trigger if mail or packages get updated
-    - platform: state
-      entity_id: sensor.mail_usps_mail
-    - platform: state
-      entity_id: sensor.mail_packages_in_transit
-  #send only if mail or packages are more than 0
-  condition:
-    - condition: or
-      conditions:
-        - condition: template
-          value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_mail.last_changed)) < 15 and states('sensor.mail_usps_mail')|int > 0) }}"
-        - condition: template
-          value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_packages_in_transit.last_changed)) < 15 and states('sensor.mail_packages_in_transit')|int > 0) }}"
-  action:
-    - service: notify.YOUR_NOTIFY_METHOD
-      data_template:
-        title: "*Today's Mail and Packages*"
-        message: "{{ states('sensor.mail_deliveries_message')}}"
-    - service: notify.YOUR_NOTIFY_METHOD
-      data:
-        message: "Here is the mail"
+  - alias: "Mail Notif - Mail Delieveries GIF"
+    initial_state: true
+    trigger:
+      #Trigger if mail or packages get updated
+      - platform: state
+        entity_id: sensor.mail_usps_mail
+      - platform: state
+        entity_id: sensor.mail_packages_in_transit
+    #send only if mail or packages are more than 0
+    condition:
+      - condition: or
+        conditions:
+          - condition: template
+            value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_usps_mail.last_changed)) < 15 and states('sensor.mail_usps_mail')|int > 0) }}"
+          - condition: template
+            value_template: "{{ ((as_timestamp(now()) - as_timestamp(states.sensor.mail_packages_in_transit.last_changed)) < 15 and states('sensor.mail_packages_in_transit')|int > 0) }}"
+    action:
+      - delay: "00:00:20"
+      - service: >-
+          notify.{{ states('input_select.notify_select') }}
         data:
-          document:
-            file: "/<config path>/images/mail_and_packages/mail_today.gif"
+          title: "Mail and Packages"
+          message: "{{ states('sensor.mail_deliveries_message')}}"
+          data:
+            attachment:
+              url: "{{ states('sensor.mail_image_url') }}"
+              hide-thumbnail: false
+            apns_headers:
+              apns-collapse-id: "homeassistant-mail-update"
+            push:
+              thread-id: "homeassistant-mail"
+              sound:
+                name: US-EN-Alexa-Mail-Has-Arrived.wav
+                critical: 1
+                volume: 0.3
 ```
 ## Lovelace Custom Card Setup
 
@@ -348,6 +319,6 @@ cards:
 title: Mail & Package Tracking
 type: 'custom:vertical-stack-in-card'
 ```
- ### Option 4: [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
+ ### Option 4: [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card). Use the `sensor.mail_image_url` for the GIF Sensor or the camera entity you created earlier to dimply the USPS Informed Delivery image.
  ![Card screenshot](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card/raw/master/card-image.png "Card screenshot")
  
