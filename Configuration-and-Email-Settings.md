@@ -48,7 +48,7 @@ Amazon forwarded email addresses| Provide the email addresses that you will forw
 Please note that files stored in the `www` Home Assistant folder are [publicly accessible](https://www.home-assistant.io/integrations/http/#hosting-files) unless you have taken security measures outside of Home Assistant to secure it. For increased security and simplicity the USPS Informed Delivery image name is random by default and no longer has the option to turn it on/off. Two new sensors have been created that provide the local file path or a web accessible url for use in displaying or sending in various Home Assistant notification methods.
 
 * `sensor.mail_image_system_path`
-* `sensor.mail_image_url` - Requires that either External or Internal URL is defined in Home Assistant.
+* `sensor.mail_image_url` - Requires that either `External_URL` or `Internal_URL` is defined in the general configuration options in Home Assistant.
 
 # Email Provider Notes
 
