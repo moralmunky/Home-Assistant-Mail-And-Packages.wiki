@@ -38,7 +38,7 @@ The image file is generated with a random file name and supplies this with the `
           file_path: "{{ states('sensor.mail_image_system_path') }}"
 ```
 
-# Display Options
+# Options for displaying the image
 
 ### GIF and Custom Card
 
