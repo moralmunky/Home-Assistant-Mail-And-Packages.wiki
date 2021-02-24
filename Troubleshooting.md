@@ -19,6 +19,8 @@ Make sure the folder selected is where your USPS/UPS/FedEx emails are going into
 
 The default folder is "INBOX" if you are not filtering your email use this option.
 
+**Reminder: The integration is only reporting on packages that are in transit to be delivered the current day. It does not report in-transit packaged delivered on a future day.**
+
 <hr>
 
 ### Enable Debugging
