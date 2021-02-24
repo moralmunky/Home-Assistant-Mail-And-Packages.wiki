@@ -118,7 +118,7 @@ You may also want to add a camera to display the image.  Add to the ```camera:``
     name: mail_usps
 ```
 
-#Automation
+# Automation
 The image file is generated with a random file name. To keep the camera updated with the correct file name, add the following automations to the ```automation:``` portion of configuration.yaml or recreate it in the GUI.
 ```yaml
   - alias: "Update USPS Mail Camera Path"
@@ -321,5 +321,5 @@ title: Mail & Package Tracking
 type: 'custom:vertical-stack-in-card'
 ```
  ### Option 4: [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card). Use the `sensor.mail_image_url` for the GIF Sensor or the camera entity you created earlier to dimply the USPS Informed Delivery image.
- ![Card screenshot](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card/raw/master/card-image.png "Card screenshot")
+ ![Card screenshot](https://raw.githubusercontent.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card/master/img/card-image.png "Card screenshot")
  
