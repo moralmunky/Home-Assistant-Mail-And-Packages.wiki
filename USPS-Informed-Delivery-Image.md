@@ -1,4 +1,6 @@
-# Options for getting the image
+Jump to: [Getting the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#options-for-getting-the-image) | [Displaying the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#options-for-displaying-the-image)
+
+# Getting the image
 
 ## Option 1: GIF
 Use the `sensor.mail_image_url` for the GIF Sensor supplies the url needed to view your image file.
@@ -38,7 +40,8 @@ The image file is generated with a random file name and supplies this with the `
           file_path: "{{ states('sensor.mail_image_system_path') }}"
 ```
 
-# Options for displaying the image
+# Displaying the image
+Please note, that the browser cache can be a blocker to get the image to display in certain configurations.
 
 ### GIF and Custom Card
 
