@@ -1,4 +1,11 @@
-### Notification Automation
+Notifications can provide the information for the [text summary example](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Mail-Summary-Message) and also include the generated [USPS Informed Delivery mail image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image).
+
+Home Assistant integrates with several services that allow you to send notification. Please see the documentation for the service you are using for specifics on how to set up a notication.
+
+You may need an internet accessible [GIF](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-1-gif).
+You may be able to send an image using the [camera entity](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#option-2-camera-entity).
+
+### [Home Assistant Companion App iOS notification](https://companion.home-assistant.io/docs/notifications/notification-attachments) Example
 ```yaml
   - alias: "Mail Notif - Mail Delieveries GIF"
     initial_state: true
