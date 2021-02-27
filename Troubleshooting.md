@@ -33,11 +33,11 @@ logger:
      custom_components.mail_and_packages: debug
 ```
 
-You can also enable debugging while Home Assistant is running from the `Services` tab in the `Developer Tools`.<br/>
+You can also enable debugging while Home Assistant is running from the `Services` tab in the `Developer Tools`.*<br/>
 Set the service to `logger.set_level` and enter `custom_components.mail_and_packages: debug` into the data input as shown in the image below.<br/>
 These settings do not save and are reverted if you restart Home Assistant or set the level back to `warning`.
 
-Please note, you will need to add `logger:` to your `configuration.yaml` in order to use this.
+_***Please note, you will need to add `logger:` to your `configuration.yaml` in order to use this.**_
 
 Once everything is typed in click `Call Service` and you will see the debug messages start populating into your Home Assistant log.
 <br/><br/>
