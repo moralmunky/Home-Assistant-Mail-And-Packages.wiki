@@ -29,8 +29,8 @@ More information may need to be collected, here's how you can enable debugging f
 ```yaml
 logger:
   default: warning
-   logs:
-     custom_components.mail_and_packages: debug
+  logs:
+    custom_components.mail_and_packages: debug
 ```
 
 You can also enable debugging while Home Assistant is running from the `Services` tab in the `Developer Tools`.*<br/>
