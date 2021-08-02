@@ -18,7 +18,7 @@
 Once you have finished installing through [HACS or manually](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages#installation) go into `Configuration -> Integration` select the `+`and add the `Mail And Packages` integration. This is a two step process.
 
 #### Re-configuration
-If you for some reason need to modify your settings instead of removing the integration and re-adding. Go into `Configuration -> Integration` select the `Options` button on `Mail And Packages` to re-configure the settings.
+If you for some reason need to modify your settings instead of removing the integration and re-adding. Go into `Configuration -> Integration` select the `Configure` button on `Mail And Packages` to re-configure the settings.
 
 ## Step 1 
 Notes about [specific email providers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Configuration-and-Email-Settings/#email-provider-notes).
