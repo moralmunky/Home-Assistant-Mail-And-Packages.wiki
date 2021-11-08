@@ -48,7 +48,7 @@ The following examples illustrate how to create a sensor with summary text descr
                   Fedex packages are
                 {%- endif -%}
               {{' '}}in transit.{{' '}}
-              {%- if states("sensor.mail_ups_delivering")|int(0)== 0 -%}
+              {%- if states("sensor.mail_ups_delivering")|int(0) == 0 -%}
                   No
                 {%- else -%}
                   {{states("sensor.mail_ups_delivering")|int(0)}}
