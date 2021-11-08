@@ -12,61 +12,61 @@ The following examples illustrate how to create a sensor with summary text descr
       value_template: > 
         {# Deliveries Sentence #}
           {% macro deliveries_sentence() -%}
-                {%- if states("sensor.mail_usps_mail")|int == 0 -%}
+                {%- if states("sensor.mail_usps_mail")|int(0) == 0 -%}
                   No
                 {%- else -%}
-                  {{states("sensor.mail_usps_mail")|int}}
+                  {{states("sensor.mail_usps_mail")|int(0)}}
                 {%- endif -%}
               {{' '}} 
-                {%- if states("sensor.mail_usps_mail")|int <= 1 -%}
+                {%- if states("sensor.mail_usps_mail")|int(0) <= 1 -%}
                   pieces of mail
                 {%- else -%}
                   pieces of mail
                 {%- endif -%}
               {{' '}}will be delivered.{{' '}} 
-                {%- if states("sensor.mail_usps_delivering")|int == 0 -%}
+                {%- if states("sensor.mail_usps_delivering")|int(0) == 0 -%}
                   No
                 {%- else -%}
-                  {{states("sensor.mail_usps_delivering")|int}}
+                  {{states("sensor.mail_usps_delivering")|int(0)}}
                 {%- endif -%}
               {{' '}} 
-                {%- if states("sensor.mail_usps_delivering")|int == 1 -%}
+                {%- if states("sensor.mail_usps_delivering")|int(0) == 1 -%}
                   USPS package is
                 {%- else -%}
                   USPS packages are
                 {%- endif -%}
               {{' '}}in transit.{{' '}}
-                {%- if states("sensor.mail_fedex_delivering")|int == 0 -%}
+                {%- if states("sensor.mail_fedex_delivering")|int(0) == 0 -%}
                   No
                 {%- else -%}
-                  {{states("sensor.mail_fedex_delivering")|int}}
+                  {{states("sensor.mail_fedex_delivering")|int(0)}}
                 {%- endif -%}
               {{' '}} 
-                {%- if states("sensor.mail_fedex_delivering")|int == 1 -%}
+                {%- if states("sensor.mail_fedex_delivering")|int(0)== 1 -%}
                   FedEx package is
                 {%- else -%}
                   Fedex packages are
                 {%- endif -%}
               {{' '}}in transit.{{' '}}
-              {%- if states("sensor.mail_ups_delivering")|int == 0 -%}
+              {%- if states("sensor.mail_ups_delivering")|int(0)== 0 -%}
                   No
                 {%- else -%}
-                  {{states("sensor.mail_ups_delivering")|int}}
+                  {{states("sensor.mail_ups_delivering")|int(0)}}
                 {%- endif -%}
               {{' '}} 
-                {%- if states("sensor.mail_ups_delivering")|int == 1 -%}
+                {%- if states("sensor.mail_ups_delivering")|int(0)== 1 -%}
                   UPS package is
                 {%- else -%}
                   UPS packages are
                 {%- endif -%}
               {{' '}}in transit.{{' '}}
-              {%- if states("sensor.mail_amazon_packages")|int == 0 -%}
+              {%- if states("sensor.mail_amazon_packages")|int(0)== 0 -%}
                   No
                 {%- else -%}
-                  {{states("sensor.mail_amazon_packages")|int}}
+                  {{states("sensor.mail_amazon_packages")|int(0)}}
                 {%- endif -%}
               {{' '}} 
-                {%- if states("sensor.mail_amazon_packages")|int == 1 -%}
+                {%- if states("sensor.mail_amazon_packages")|int(0)== 1 -%}
                   Amazon package is
                 {%- else -%}
                   Amazon packages are
@@ -84,25 +84,25 @@ The following examples illustrate how to create a sensor with summary text descr
         value_template: >
           {# Deliveries Sentence #}
             {% macro deliveries_sentence() -%}
-                  {%- if states("sensor.mail_usps_mail")|int == 0 -%}
+                  {%- if states("sensor.mail_usps_mail")|int(0)== 0 -%}
                     No
                   {%- else -%}
-                    {{states("sensor.mail_usps_mail")|int}}
+                    {{states("sensor.mail_usps_mail")|int(0)}}
                   {%- endif -%}
                 {{' '}} 
-                  {%- if states("sensor.mail_usps_mail")|int <= 1 -%}
+                  {%- if states("sensor.mail_usps_mail")|int(0)<= 1 -%}
                     mail
                   {%- else -%}
                     pieces of mail
                   {%- endif -%}
                 {{' '}}will be delivered.{{' '}} 
-                  {%- if states("sensor.mail_packages_in_transit")|int == 0 -%}
+                  {%- if states("sensor.mail_packages_in_transit")|int(0)== 0 -%}
                     No
                   {%- else -%}
-                    {{states("sensor.mail_packages_in_transit")|int}}
+                    {{states("sensor.mail_packages_in_transit")|int(0)}}
                   {%- endif -%}
                 {{' '}} 
-                  {%- if states("sensor.mail_packages_in_transit")|int == 1 -%}
+                  {%- if states("sensor.mail_packages_in_transit")|int(0)== 1 -%}
                     package is
                   {%- else -%}
                     packages are
