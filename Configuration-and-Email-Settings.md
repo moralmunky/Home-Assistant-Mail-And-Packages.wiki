@@ -14,6 +14,16 @@
 
 #### Note: If the integration does not show up, refresh the `Integrations` page.
 
+# Enabling Betas
+### [HACS](https://hacs.xyz) (Recommended)
+1. Have [HACS](https://github.com/custom-components/hacs) installed, this will allow you to easily switch between `beta` and `stable`.
+2. Open HACS
+3. Click on `Integrations`
+4. Click the overflow menu (the 3 dots) in the bottom right of `Mail and Packages`
+5. Select `Redownload` from the menu
+6. Check/Enable the `Show beta versions`
+7. Select the latest beta from the list and press the `Download` button
+
 # Configuration
 Once you have finished installing through [HACS or manually](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages#installation) go into `Configuration -> Integration` select the `+`and add the `Mail And Packages` integration. This is a two step process.
 
