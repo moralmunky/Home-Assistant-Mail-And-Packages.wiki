@@ -67,6 +67,8 @@ Please note that files stored in the `www` Home Assistant folder are [publicly a
 Please note if you are using GMail for this you will need to setup an ```App Password``` in order for this to work.
 Please refer to [**this**](https://support.google.com/accounts/answer/185833?hl=en) link for details on how to setup an ```App Password```
 
+Additional information on GMail settings are [here](https://support.google.com/a/answer/9003945#zippy=%2Cstep-set-up-gmail-with-the-older-version-of-outlook) under "_Set up Gmail with older versions of Outlook and other clients_".
+
 ***
 ### Yahoo Mail
 
