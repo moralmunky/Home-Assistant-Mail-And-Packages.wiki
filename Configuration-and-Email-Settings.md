@@ -52,7 +52,7 @@ Amazon forwarded email addresses| Provide the email addresses that you will forw
 <nobr>Time in seconds before connection timeout</nobr> | Increase the time if your mail provider has a slow connection to allow more time to connect too the mail server.
 <nobr>Image Duration (seconds)</nobr> | The amount of time each USPS Informed Delivery image is shown in the generated rotating GIF.
 <nobr>Create mp4 from image</nobr> | Create an MP4 fo the USPS Informed Delivery image for possible future use.
-<nobr>Allow external image use*</nobr> | Save the image to /path/to/conig/www/mail_and_packages/ so it is accessible to use in iOS and Android notifications.
+<nobr>Allow external image use*</nobr> | Save the image to /path/to/config/www/mail_and_packages/ so it is accessible to use in iOS and Android notifications.
 
 ##### *Privacy / Security Note
 Please note that files stored in the `www` Home Assistant folder are [publicly accessible](https://www.home-assistant.io/integrations/http/#hosting-files) unless you have taken security measures outside of Home Assistant to secure it. For increased security and simplicity the USPS Informed Delivery image name is random by default and no longer has the option to turn it on/off. Two new sensors have been created that provide the local file path or a web accessible url for use in displaying or sending in various Home Assistant notification methods.
