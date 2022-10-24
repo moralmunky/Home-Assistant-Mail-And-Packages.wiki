@@ -90,7 +90,7 @@ Nothing special is required to setup a Yahoo Mail account in this component, jus
 Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040)
 
 ***
-### Office365 (still WIP)
+### Office 365 (WIP)
 
 - Register a new application in [Azure AD](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
   - Name your app
