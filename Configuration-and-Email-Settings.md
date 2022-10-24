@@ -88,3 +88,27 @@ References:
 Nothing special is required to setup a Yahoo Mail account in this component, just enter your username (your Outlook/Hotmail/Live Email address) and password as normal.
 
 Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040)
+
+***
+### Office365 (still WIP)
+
+1. To allow authentication you first need to register your application at [Azure App Registrations](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
+
+    1. Login at [Azure Portal (App Registrations)](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+    1. Create an app. Set a name.
+    1. In Supported account types choose "Accounts in any organizational directory and personal Microsoft accounts (e.g. Skype, Xbox, Outlook.com)", if you are using a personal account.
+    1. Set the redirect uri (Web) to: `https://login.microsoftonline.com/common/oauth2/nativeclient` and click register. This needs to be inserted into the "Redirect URI" text box as simply checking the check box next to this link seems to be insufficent. This is the default redirect uri used by this library, but you can use any other if you want. 
+    1. Write down the Application (client) ID. You will need this value.
+    1. Under "Certificates & secrets", generate a new client secret. Set the expiration preferably to never. Write down the value of the client secret created now. It will be hidden later on.
+    1. Under Api Permissions:
+        - When authenticating "on behalf of a user":
+            1. add the **delegated permissions** for Microsoft Graph you want (see scopes).
+            1. It is highly recommended to add "offline_access" permission. If not the user you will have to re-authenticate every hour.
+        - When authenticating "with your own identity":
+            1. add the **application permissions** for Microsoft Graph you want.
+            1. Click on the Grant Admin Consent button (if you have admin permissions) or wait until the admin has given consent to your application.
+        
+        As an example, to read and send emails use:
+        1. Mail.ReadWrite
+        1. Mail.Send
+        1. User.Read
