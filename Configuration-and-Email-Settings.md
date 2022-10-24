@@ -100,4 +100,4 @@ Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp
 - On the App Page, navigate to "Certificates & secrets"
   - Generate a new client secret and save for later use
 
-You may then add the credentials to [Application Credentials](/integrations/application_credentials/) and then setup the integration.
+You may then add the credentials to [Application Credentials](https://www.home-assistant.io/integrations/application_credentials/) and then setup the integration.
