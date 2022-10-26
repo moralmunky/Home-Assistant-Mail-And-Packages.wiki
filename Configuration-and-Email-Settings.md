@@ -97,7 +97,6 @@ Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp
   - Select "Personal Microsoft accounts only" under supported account types
   - For Redirect URI, add: `https://my.home-assistant.io/redirect/oauth`
 - Copy your Application (client) ID for later use
+- Copy your Tenant ID for later use
 - On the App Page, navigate to "Certificates & secrets"
   - Generate a new client secret and save for later use
-
-You may then add the credentials to [Application Credentials](https://www.home-assistant.io/integrations/application_credentials/) and then setup the integration.
