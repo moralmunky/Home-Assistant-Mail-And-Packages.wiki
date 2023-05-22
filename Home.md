@@ -16,7 +16,7 @@ The image will revert back to the no mail graphic after the first email check af
 
 #### Search Term Example
 
-Shipper | Email Address | Subject Math | Body Text Match | Tracking Number
+Shipper | Email Address | Subject Match | Body Text Match | Tracking Number
 --- | --- | --- | --- | --- |
 USPS | USPSInformeddelivery@informeddelivery.usps.com|Your Daily Digest|none|n/a
 USPS | auto-reply@usps.com|Expected Delivery on|out for delivery|Subject
