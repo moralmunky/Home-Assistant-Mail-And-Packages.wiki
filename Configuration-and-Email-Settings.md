@@ -137,3 +137,8 @@ Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp
 - Copy your Tenant ID for later use
 - On the App Page, navigate to "Certificates & secrets"
   - Generate a new client secret and save for later use
+
+***
+### Proton Mail
+1. Set up Proton Mail Bridge ([docker container](https://github.com/shenxn/protonmail-bridge-docker/issues)). If you are using the container, make sure you run the info command after initial set up to get the connection details for the bridge. If you are not using the docker container, you probably need to forward the port for IMAP with socat since it is bound to 127.0.0.1 by mail bridge.
+2. Add Integration with credential details given by mail bridge. Should be using _**startTLS**_ and _**No verification of SSL cert**_. Username and password provided by mail bridge.
