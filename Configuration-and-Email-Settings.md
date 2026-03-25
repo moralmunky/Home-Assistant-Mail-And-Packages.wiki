@@ -64,45 +64,45 @@ Please note that files stored in the `www` Home Assistant folder are [publicly a
 
 ### GMail
 
+<details>
+<summary>App Password (deprecated)</summary>
+
 Please note if you are using GMail for this you will need to setup an ```App Password``` in order for this to work.
 Please refer to [**this**](https://support.google.com/accounts/answer/185833?hl=en) link for details on how to setup an ```App Password```
 
 Additional information on GMail settings are [here](https://support.google.com/a/answer/9003945#zippy=%2Cstep-set-up-gmail-with-the-older-version-of-outlook) under "_Set up Gmail with older versions of Outlook and other clients_".
 
+</details>
+
 ### OAuth Setup
 This section explains how to generate a client ID and client secret on [Google Developers Console](https://console.developers.google.com/apis/credentials).
 
 <details>
+<summary>OAuth2 Setup</summary>
 
-1. First, go to the Google Developers Console to enable [GMail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com).
-2. Select Create project, enter a project name and select Create.
-3. Enable the GMail API.
-4. Navigate to APIs & Services (left sidebar) > [Credentials](https://console.cloud.google.com/apis/credentials).
-5. In the left sidebar, select OAuth consent screen.
-6. Select External and Create.
-7. Set the App name (the name of the application asking for consent) to anything you want, e.g., Home Assistant.
-8. You then need to select a Support email.
-9. From the dropdown menu, select your email address.
-10. Under Developer contact information, enter your email address (the same as above is fine).
-11. Scroll to the bottom and select Save and continue.
-12. You don’t have to fill out anything else here. Adding other information to this page (like an app logo) may trigger an additional review process from Google and delay setup by days.
-13. You will then be automatically taken to the Scopes page.
-14. You do not need to add any scopes here. Select Save and continue to move to the Test users page.
-15. You do not need to add anything to the Test users page. Select Save and continue, which will take you to the Summary page.
-16. Select Back to dashboard.
-17. Select OAuth consent screen again and under Publishing status, select Publish app.
-18. Otherwise your credentials will expire every 7 days.
-19. Make sure Publishing status is set to In production.
-20. In the left sidebar, select Credentials, then select Create credentials (at the top of the screen), then select OAuth client ID.
-21. Set the Application type to Web application and give this credential set a name (like “Home Assistant Credentials”).
-22. Add https://my.home-assistant.io/redirect/oauth to Authorized redirect URIs then select Create.
-23. This is not a placeholder. It is the URI that must be used.
-24. You will then be presented with a pop-up saying OAuth client created, showing Your client ID and Your client secret.
-25. Make a note of these (for example, copy and paste them into a text editor), as you will need them shortly.
-26. Once you have noted these strings, select OK.
-27. If you need to find these credentials again at any point, then navigate to APIs & Services > Credentials, and you will see Home Assistant Credentials (or whatever you named them in the previous step) under OAuth 2.0 Client IDs.
-28. To view both the Client ID and Client secret, select the pencil icon. This will take you to the settings page for these credentials, and the information will be on the right-hand side of the page.
-29. Congratulations! You are now the keeper of a client secret. Guard it in your treasure box. In most cases your new credentials will be active within a few moments. However, Google states that activation may take up to five hours in some circumstances.
+1.  **Create a New Project**:
+    *   Go to the [Google Cloud Console](https://console.cloud.google.com/).
+    *   Click the project dropdown in the top bar and select **New Project**.
+    *   Name it (e.g., `Home Assistant Mail`) and click **Create**.
+
+2.  **Enable the Gmail API**:
+    *   Go to **APIs & Services** > **Enabled APIs & services**.
+    *   Click **+ ENABLE APIS AND SERVICES**.
+    *   Search for "Gmail API" and click **Enable**.
+
+3.  **Configure OAuth Consent Screen**:
+    *   Go to **APIs & Services** > **OAuth consent screen**.
+    *   Select **External** (if using a personal `@gmail.com` account) and click **Create**.
+    *   Fill in required app information (name, email, etc.) and click **Save and Continue**.
+    *   **Scopes**: Click **Add or Remove Scopes**. Search for and select `https://mail.google.com/`. Click **Add to Table** and then **Update**.
+    *   **Test Users**: Add your own Gmail address as a test user and click **Save and Continue**.
+
+4.  **Create Credentials**:
+    *   Go to **APIs & Services** > **Credentials**.
+    *   Click **+ CREATE CREDENTIALS** > **OAuth client ID**.
+    *   Select **Web application** as the application type.
+    *   **Authorized Redirect URIs**: Add `https://my.home-assistant.io/redirect/oauth`.
+    *   Click **Create**. Copy your **Client ID** and **Client Secret**.
 
 </details>
 
@@ -120,25 +120,41 @@ References:
 
 
 ***
-### Hotmail/Outlook/Live
+### Hotmail/Outlook/Live/Office
 
-Nothing special is required to setup a Yahoo Mail account in this component, just enter your username (your Outlook/Hotmail/Live Email address) and password as normal.
+<details>
+<summary>OAuth2 Setup</summary>
 
-Reference: [**Here**](https://support.office.com/en-us/article/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040)
+1.  **App Registration**:
+    *   Go to the [Microsoft Azure Portal (App Registrations)](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
+    *   Click **+ New registration**.
+    *   **Name**: (e.g., `Home Assistant Mail`).
+    *   **Supported account types**: Select "Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)".
+    *   **Redirect URI**: Select **Web** and enter `https://my.home-assistant.io/redirect/oauth`.
+    *   Click **Register**.
 
-***
-### Office 365 (WIP)
+2.  **API Permissions (Scopes)**:
+    *   On the left sidebar, go to **API permissions**.
+    *   Click **+ Add a permission** > **APIs my organization uses**.
+    *   Search for "Office 365 Exchange Online" and select it.
+    *   Select **Delegated permissions**.
+    *   Search for and check `IMAP.AccessAsUser.All`.
+    *   Click **Add permissions**.
+    *   Ensure `offline_access` is also listed (it should be default).
 
-- Register a new application in [Azure AD](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
-  - Name your app
-  - Select "Personal Microsoft accounts only" under supported account types
-  - For Redirect URI, add: `https://my.home-assistant.io/redirect/oauth`
-- Copy your Application (client) ID for later use
-- Copy your Tenant ID for later use
-- On the App Page, navigate to "Certificates & secrets"
-  - Generate a new client secret and save for later use
+3.  **Create Client Secret**:
+    *   On the left sidebar, go to **Certificates & secrets**.
+    *   Click **+ New client secret**.
+    *   Add a description and click **Add**.
+    *   **Important**: Copy the **Value** (not the Secret ID) immediately. This is your **Client Secret**.
+
+4.  **Copy Client ID**:
+    *   Go to **Overview** on the side bar.
+    *   Copy the **Application (client) ID**.
+
+</details>
 
 ***
 ### Proton Mail
 1. Set up Proton Mail Bridge ([docker container](https://github.com/shenxn/protonmail-bridge-docker/issues)). If you are using the container, make sure you run the info command after initial set up to get the connection details for the bridge. If you are not using the docker container, you probably need to forward the port for IMAP with socat since it is bound to 127.0.0.1 by mail bridge.
-2. Add Integration with credential details given by mail bridge. Should be using _**startTLS**_ and _**No verification of SSL cert**_. Username and password provided by mail bridge.
+2. Add Integration with credential details given by mail bridge. Should be using _**SSL**_ and _**No verification of SSL cert**_. Username and password provided by mail bridge.
