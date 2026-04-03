@@ -125,32 +125,36 @@ References:
 <details>
 <summary>OAuth2 Setup</summary>
 
-1.  **App Registration**:
-    *   Go to the [Microsoft Azure Portal (App Registrations)](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
-    *   Click **+ New registration**.
-    *   **Name**: (e.g., `Home Assistant Mail`).
-    *   **Supported account types**: Select "Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)".
-    *   **Redirect URI**: Select **Web** and enter `https://my.home-assistant.io/redirect/oauth`.
-    *   Click **Register**.
+### 1. App Registration
+*   Go to the [Microsoft Azure Portal (App Registrations)](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
+*   Click **+ New registration**.
+*   **Name**: Enter a name (e.g., `Home Assistant Mail`).
+*   **Supported account types**: Select **"Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)"**.
+    *   *Note: This is mandatory for @live.com or @hotmail.com addresses.*
+*   **Redirect URI**: Select **Web** and enter `https://my.home-assistant.io/redirect/oauth`.
+*   Click **Register**.
 
-2.  **API Permissions (Scopes)**:
-    *   On the left sidebar, go to **API permissions**.
-    *   Click **+ Add a permission** > **APIs my organization uses**.
-    *   Search for "Office 365 Exchange Online" and select it.
-    *   Select **Delegated permissions**.
-    *   Search for and check `IMAP.AccessAsUser.All`.
-    *   Click **Add permissions**.
-    *   Ensure `offline_access` is also listed (it should be default).
+### 2. API Permissions (Scopes)
+*   On the left sidebar, go to **API permissions**.
+*   Click **+ Add a permission** > **Microsoft Graph** (Recommended over Exchange Online).
+*   Select **Delegated permissions**.
+*   Search for and check:
+    *   `IMAP.AccessAsUser.All`
+    *   `offline_access` (required for refreshing tokens)
+*   Click **Add permissions**.
 
-3.  **Create Client Secret**:
-    *   On the left sidebar, go to **Certificates & secrets**.
-    *   Click **+ New client secret**.
-    *   Add a description and click **Add**.
-    *   **Important**: Copy the **Value** (not the Secret ID) immediately. This is your **Client Secret**.
+### 3. Create Client Secret
+*   On the left sidebar, go to **Certificates & secrets**.
+*   Click **+ New client secret**.
+*   Add a description (e.g., `HA_Secret`), set an expiry, and click **Add**.
+*   **Important**: Copy the **Value** (not the Secret ID) immediately. This is your **Client Secret**.
 
-4.  **Copy Client ID**:
-    *   Go to **Overview** on the side bar.
-    *   Copy the **Application (client) ID**.
+### 4. Copy IDs & Tenant ID Caveat
+*   Go to the **Overview** tab on the sidebar.
+*   **Application (client) ID**: Copy this value.
+*   **Directory (tenant) ID**: 
+    *   **The Caveat**: While the portal shows a long alphanumeric ID here, **do not use it** for personal accounts. 
+    *   When configuring your integration, use the word **`common`** or **`consumers`** as the Tenant ID. This tells Microsoft to look for personal accounts rather than trying to find your email inside a corporate directory.
 
 </details>
 
