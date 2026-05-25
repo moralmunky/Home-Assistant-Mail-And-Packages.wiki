@@ -19,7 +19,7 @@
 1. Open **HACS** → **Integrations**.
 2. Click the overflow menu (⋮) on the **Mail and Packages** card.
 3. Select **Redownload**.
-4. Enable **Show beta versions** and select the latest beta.
+4. In the dialog that opens, expand the **Need a different version?** section and select the release tagged as pre-release.
 5. Click **Download** and restart Home Assistant.
 
 # Configuration

@@ -20,7 +20,7 @@ Some email forwarding services preserve the **original sender address** in a cus
 - `X-Forwarded-To`
 - `X-Original-To`
 - `Delivered-To`
-- `X-Forwarded-For`
+- `X-SimpleLogin-Original-From`
 
 Check your forwarding service's documentation or inspect a forwarded email's raw headers to find the correct header name.
 
