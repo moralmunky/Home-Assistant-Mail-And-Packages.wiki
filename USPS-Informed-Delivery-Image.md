@@ -1,70 +1,68 @@
-Jump to: [Getting the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#getting-the-image) | [Displaying the image](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/USPS-Informed-Delivery-Image#displaying-the-image)
+Jump to: [Getting the image](#getting-the-image) | [Displaying the image](#displaying-the-image)
 
 # Getting the image
 
-## Option 1: GIF
-Use the `sensor.mail_image_url` in situations where an internet accessible url is needed to view your image file.
+## Built-in Camera Entity
 
-Requirements:
-* `Allow external image use` must be checked
-* `Internal_URL` or `External_URL` must be configured in Home Assistants general configuration
+The integration automatically creates a **USPS camera entity** (`camera.mail_usps_camera`) that serves the current Informed Delivery GIF directly. No manual setup is required — the camera is available as soon as the integration is configured and an Informed Delivery email has been processed.
 
-Where to use it
+You can use this camera entity directly in any Lovelace card that supports cameras (picture entity card, picture elements, etc.).
+
+> **Note:** The camera entity is enabled by default. If you don't see it, check **Settings** → **Devices & services** → **Integrations** → **Mail and Packages** → **entities** to confirm it is enabled.
+
+## Option 1: Image URL Sensor
+
+Use `sensor.mail_image_url` when an internet-accessible URL is needed — for example, in iOS/Android push notifications sent via the Companion App.
+
+**Requirements:**
+* **Allow external image use** must be enabled in the integration options.
+* A `Internal URL`, `External URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL must be configured in Home Assistant's general settings. The integration uses whichever is available, preferring External URL first.
+
+**Where to use it:**
 * [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
-* [iOS and Android notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments)
+* [iOS and Android push notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments)
 
-#### *Privacy / Security Note
+#### Privacy / Security Note
 
-Please note that files stored in the www Home Assistant folder are publicly accessible unless you have taken security measures outside of Home Assistant to secure it. For increased security and simplicity the USPS Informed Delivery image name is random by default and no longer has the option to turn it on/off.
+Files stored in the `www` Home Assistant folder are publicly accessible unless you have taken additional security measures outside of Home Assistant. For increased security, the USPS Informed Delivery image is given a random filename by default.
 
-## Option 2: Camera Entity
-A camera entity can be used in various Lovelace cards that display images or cameras. Using a camera entity requires [Local file](https://www.home-assistant.io/integrations/local_file/) camera entity and an automation to update the camera with the current file name of the GIF are **manually created**.
+## Option 2: File Path Sensor
 
-#### Camera Entity
-Add to the ```camera:``` portion of configuration.yaml.
-```yaml
-  - platform: local_file
-    file_path: /<config path>/custom_components/mail_and_packages/mail_none.gif
-    name: mail_usps
-```
+`sensor.mail_image_system_path` exposes the local filesystem path to the current GIF. Use this when you need to reference the file directly on the host (e.g. for local-only integrations or automations that move/copy the file).
 
-#### Camera Automation
-The image file is generated with a random file name and supplies this with the `sensor.mail_image_system_path`. To keep the camera updated with the correct file name, add the following automations to the ```automation:``` portion of configuration.yaml or recreate it in the GUI.
-```yaml
-  - alias: "Update USPS Mail Camera Path on Hass Restart"
-    trigger:
-      - platform: state
-        entity_id: sensor.mail_updated
-      - platform: homeassistant
-        event: start
-    action:
-      - service: local_file.update_file_path
-        data_template:
-          entity_id: camera.mail_usps
-          file_path: "{{ states('sensor.mail_image_system_path') }}"
-```
+---
 
 # Displaying the image
-Please note, that the browser cache can be a blocker to get the image to display in certain configurations.
 
-### GIF and Custom Card
+## Built-in Camera and Custom Card
 
-[Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card) can be installed manually or through HACS. Use the `sensor.mail_image_url` for the GIF Sensor or the camera entity you created earlier to display the USPS Informed Delivery image.
-
+The [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card) can be installed manually or through HACS. It works with the built-in `camera.mail_usps_camera` entity or `sensor.mail_image_url`.
 
 <img src="https://raw.githubusercontent.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card/master/img/card-image.png" width="350">
 
-### Standard Lovelace Cards
-You can create your own card using the entities generated by the integration and the front end Lovelace editor provided by Home Assistant. A few options provided by the community are provided below.
+## Standard Lovelace Cards
 
-**Note:** The local file camera reloads the file after 10 seconds. If the gif is langer than 10 seconds not all mail with be shown. Please use a [picture entity card](https://www.home-assistant.io/lovelace/picture-entity/) with the camera view set to live.
+> **Note:** The camera entity refreshes every 10 seconds. If your GIF is longer than 10 seconds, use a [picture entity card](https://www.home-assistant.io/lovelace/picture-entity/) with `camera_view: live` so all mail pieces are shown.
 
-### Example 1: [Vertical Stack Card](https://www.home-assistant.io/lovelace/vertical-stack/)
+### Example 1: Picture Entity Card
+
+```yaml
+type: picture-entity
+entity: camera.mail_usps_camera
+aspect_ratio: 50%
+name: Mail
+camera_view: live
+show_name: false
+show_state: false
+```
+
+### Example 2: Vertical Stack
+
 ```yaml
 type: vertical-stack
 cards:
   - type: picture-entity
-    entity: camera.mail_usps
+    entity: camera.mail_usps_camera
     aspect_ratio: 50%
     name: Mail
     camera_view: live
@@ -77,94 +75,34 @@ cards:
     entities:
       - entity: sensor.mail_usps_mail
         name: USPS Mail
-      - entity: sensor.mail_usps_packages
-        name: USPS Packages
-      - entity: sensor.fedex_packages
-        name: FedEx Packages
-      - sensor.mail_ups_packages
-      - sensor.mail_packages_in_transit
-      - sensor.mail_packages_delivered
-      - entity: sensor.mail_updated
-```
-### Example 2: [Vertical Stack Custom Card](https://github.com/ofekashery/vertical-stack-in-card)
-```yaml
-- type: custom:vertical-stack-in-card
-      title: Mail & Package Tracking
-      cards:
-        - aspect_ratio: 50%
-          camera_view: live
-          entity: camera.mail_usps
-          name: Mail
-          type: picture-entity
-        - type: entity-filter
-          state_filter:
-            - operator: ">"
-              value: '0'
-          entities:
-           - entity: sensor.mail_usps_mail
-             name: "Today's Mail"
-           - entity: sensor.mail_packages_in_transit
-             name: "Today's Package Delivery"
-           - entity: sensor.mail_usps_delivering
-             icon: 'mdi:package-variant-closed'
-             name: USPS
-           - entity: sensor.mail_fedex_delivering
-             icon: 'mdi:package-variant-closed'
-             name: FedEx
-           - entity: sensor.mail_ups_delivering
-             icon: 'mdi:package-variant-closed'
-             name: UPS
-           - entity: sensor.mail_updated
-             state_filter:
-               - operator: "regex"
-                 value: 20
-```
-### Example 3: [Vertical Stack Custom Card](https://github.com/ofekashery/vertical-stack-in-card)
-```yaml
-cards:
-  - cards: null
-    entities:
-      - entity: sensor.mail_usps_mail
-        name: Todays USPS Mail
-      - entity: sensor.mail_packages_in_transit
-        name: Todays Package Delivery
-    type: entities
-  - cards: null
-    entities:
       - entity: sensor.mail_usps_delivering
-        icon: 'mdi:package-variant-closed'
-        name: USPS
+        name: USPS Delivering
       - entity: sensor.mail_fedex_delivering
-        icon: 'mdi:package-variant-closed'
-        name: FedEx
+        name: FedEx Delivering
       - entity: sensor.mail_ups_delivering
-        icon: 'mdi:package-variant-closed'
-        name: UPS
-    show_header_toggle: false
-    type: glance
-  - aspect_ratio: 50%
-    camera_view: live
-    entity: camera.mail_usps
-    name: Mail
-    type: picture-entity
-  - cards: null
-    entities:
+        name: UPS Delivering
+      - entity: sensor.mail_packages_in_transit
+        name: Packages In Transit
+      - entity: sensor.mail_packages_delivered
+        name: Packages Delivered
       - entity: sensor.mail_updated
-    type: entities
-title: Mail & Package Tracking
-type: 'custom:vertical-stack-in-card'
+        name: Last Updated
 ```
 
-### Example 4: [Picture Elements Card (with image overlays)](https://www.home-assistant.io/lovelace/picture-elements/)
-You may want to overlay the camera with some images to make the image a little more fancy here's an example of how to do so with the
-included overlays in a picture element card.
+### Example 3: Picture Elements Card (with overlays)
 
 ```yaml
 type: picture-elements
+image: local/mail_and_packages/white.png
+entity: camera.mail_usps_camera
+tap_action:
+  action: more_info
+hold_action:
+  action: none
 elements:
   - type: image
     entity: null
-    camera_image: camera.mail_usps
+    camera_image: camera.mail_usps_camera
     camera_view: live
     style:
       top: 50%
@@ -178,16 +116,10 @@ elements:
       left: 50%
       width: 100%
   - type: image
-    entity: camera.mail_usps
+    entity: camera.mail_usps_camera
     image: local/mail_and_packages/vignette.png
     style:
       top: 50%
       left: 50%
       width: 100%
-image: local/mail_and_packages/white.png
-entity: camera.mail_usps
-tap_action:
-  action: more_info
-hold_action:
-  action: none
 ```

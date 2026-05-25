@@ -1,33 +1,35 @@
 ## About Mail and Packages integration
 
-The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) creates sensors for [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) to show a snapshot of mail and **packages that are scheduled to be delivered the current day**. For the packages that are scheduled for delivery the current day, a count of in transit and delivered packages will be provided. It also generates the number of USPS mail pieces and provides a rotating GIF of the USPS provided images of the mail, if available, for the current day.
+The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) creates sensors for [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) to show a snapshot of mail and packages. It tracks packages currently in transit, packages delivered today, and USPS mail pieces — and generates a rotating GIF and grid image of USPS Informed Delivery mail for the current day.
 
 ## How it works
 
-From your instance of HASS, the [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) connects to the email account you supply where your shipment notifications are sent. It reviews all the subject lines of the current day's emails from the [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) and counts the subject lines that match known language from the [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) about their transit status. For USPS Informed delivery emails, it also downloads the mail images to combine them into a rotating GIF.
+From your instance of Home Assistant, the integration connects to the email account you supply where your shipment notifications are sent. It reviews subject lines from [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) and counts those that match known language about transit status. For USPS Informed Delivery emails, it also downloads mail images and combines them into a rotating GIF and a grid image.
 
-_**The email can not be deleted until the next day**_. You can have your email filtered into a folder and have the integration watch that folder.
+**In-transit sensors** (`_delivering`) search a configurable window of past days (default: 3) so packages that shipped before today remain visible until they are delivered. **Delivered sensors** (`_delivered`) count only emails from today and reset at midnight.
 
-The image will revert back to the no mail graphic after the first email check after midnight, local time.
+_**Emails cannot be deleted until the next day**_. You can filter emails into a folder and configure the integration to watch that folder instead of the inbox.
 
-* **All procedures are done locally on your machine.**
+The USPS Informed Delivery image reverts to the no-mail graphic after the first email check after midnight, local time.
+
+* **All processing is done locally on your machine.**
 * **No external services are used to process your email.**
-* **No data is sent outside of your local instance of Home Assistant**
+* **No data is sent outside of your local instance of Home Assistant.**
 
 #### Search Term Example
 
 Shipper | Email Address | Subject Match | Body Text Match | Tracking Number
---- | --- | --- | --- | --- |
-USPS | USPSInformeddelivery@informeddelivery.usps.com|Your Daily Digest|none|n/a
-USPS | auto-reply@usps.com|Expected Delivery on|out for delivery|Subject
-USPS | auto-reply@usps.com|Item Delivered|none|n/a
+--- | --- | --- | --- | ---
+USPS | USPSInformeddelivery@informeddelivery.usps.com | Your Daily Digest | none | n/a
+USPS | auto-reply@usps.com | Expected Delivery on | out for delivery | Subject
+USPS | auto-reply@usps.com | Item Delivered | none | n/a
 
-Please note this list is _**not**_ a complete listing, please review the [const.py](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/blob/master/custom_components/mail_and_packages/const.py) for the full details.
+This list is _**not**_ complete — review [const.py](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/blob/dev/custom_components/mail_and_packages/const.py) for full details.
 
 #### Amazon
 
-Amazon uses a several of the shippers listed above a long with their own contractor delivery crew. When amazon ships through an outside carrier the integration will pick those emails and display the count through that shippers sensors. When Amazon ships through an internal contractor they provide a shipping notification with the body text "will arrive:" about 2 or 3 days before they expect it to be delivered.
+Amazon uses several of the supported shippers as well as their own contractor delivery crew. When Amazon ships through an outside carrier, the integration picks up those emails and displays the count through that shipper's sensors. When Amazon ships through an internal contractor, they provide a shipping notification with the body text "will arrive:" approximately 2–3 days before expected delivery.
 
-The integration scans for these emails the current day and previous 2 days. If the "deliver by:" date matches the current day the value is increased by 1. Amazon now provides a delivered notification* for internal contractor deliveries. These emails are searched for in the current day only the same way the other shipper delivered emails are counted.
+The integration scans for Amazon emails across a configurable number of past days (default: 3). If the "deliver by:" date matches the current day the count is incremented. Amazon also provides delivered notifications for internal contractor deliveries, which are counted for today only.
 
-**Amazon is not fully integrated into the integrations accumulative sensors.**
+**Amazon is not fully integrated into the integration's accumulative sensors.**
