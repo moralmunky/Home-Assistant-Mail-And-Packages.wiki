@@ -16,11 +16,12 @@
 
 # Enabling Betas
 ### [HACS](https://hacs.xyz) (Recommended)
-1. Open **HACS** → **Integrations**.
-2. Click the overflow menu (⋮) on the **Mail and Packages** card.
-3. Select **Redownload**.
-4. In the dialog that opens, expand the **Need a different version?** section and select the release tagged as pre-release.
-5. Click **Download** and restart Home Assistant.
+1. Go to **Settings** → **Devices & services** and select the **HACS** integration.
+2. Find **Mail and Packages** in the list and click it.
+3. In the **Diagnostics** card, click **+1 disabled entry**.
+4. Click **Pre-releases**, then click the **Cog** icon at the top and select **Enable**.
+5. HACS will reload — the **Pre-releases** toggle is now active. Turn it on.
+6. HACS will show that an update is available — install it and restart Home Assistant.
 
 # Configuration
 Go to **Settings** → **Devices & services** → **Integrations**, click **+ Add integration**, and search for **Mail and Packages**. Setup is a two-step process.
