@@ -235,35 +235,53 @@ References:
 <details>
 <summary>OAuth2 Setup</summary>
 
-### 1. App Registration
-*   Go to the [Microsoft Azure Portal (App Registrations)](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
-*   Click **+ New registration**.
-*   **Name**: Enter a name (e.g., `Home Assistant Mail`).
-*   **Supported account types**: Select **"Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)"**.
-    *   *Note: This is required for @live.com or @hotmail.com addresses.*
-*   **Redirect URI**: Select **Web** and enter `https://my.home-assistant.io/redirect/oauth`.
-*   Click **Register**.
+Mail and Packages connects to your mailbox over **IMAP**. For Hotmail, Outlook, Live, and Office 365 accounts, Microsoft requires **OAuth2** rather than a password or app password. This guide walks through creating the Microsoft OAuth credentials and wiring them into Home Assistant.
 
-### 2. API Permissions (Scopes)
-*   On the left sidebar, go to **API permissions**.
-*   Click **+ Add a permission** → **Microsoft Graph**.
-*   Select **Delegated permissions**.
-*   Search for and check:
-    *   `IMAP.AccessAsUser.All`
-    *   `offline_access` (required for token refresh)
-*   Click **Add permissions**.
+---
 
-### 3. Create Client Secret
-*   On the left sidebar, go to **Certificates & secrets**.
-*   Click **+ New client secret**, add a description, set an expiry, and click **Add**.
-*   **Important**: Copy the **Value** (not the Secret ID) immediately.
+#### Step 1 — App Registration
 
-### 4. Copy IDs & Tenant ID Caveat
-*   Go to the **Overview** tab on the sidebar.
-*   **Application (client) ID**: Copy this value.
-*   **Directory (tenant) ID**:
-    *   **The Caveat**: While the portal shows a long alphanumeric ID here, **do not use it** for personal accounts.
-    *   When configuring the integration, use the word **`common`** or **`consumers`** as the Tenant ID. This tells Microsoft to look for personal accounts rather than a corporate directory.
+1. Go to the [Microsoft Azure Portal / Entra admin center (App Registrations)](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
+2. Click **+ New registration**.
+3. **Name**: Enter a recognizable name (e.g., `Home Assistant Mail`).
+4. **Supported account types**: Select **"Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)"**.
+   *   *Note: This is required to support `@live.com`, `@hotmail.com`, and `@outlook.com` addresses.*
+5. **Redirect URI**: Select **Web** from the dropdown and enter:
+   ```
+   https://my.home-assistant.io/redirect/oauth
+   ```
+   *   *Note: If you don't use My Home Assistant, enter `https://<your_home_assistant_url>/auth/external/callback` instead.*
+6. Click **Register**.
+
+#### Step 2 — Configure API Permissions (Scopes)
+
+1. On the left sidebar of your app registration, go to **API permissions**.
+2. Click **+ Add a permission**, then select **Microsoft Graph**.
+3. Click **Delegated permissions**.
+4. Search for and check:
+   *   `IMAP.AccessAsUser.All`
+   *   `offline_access` (required for token refresh)
+5. Click **Add permissions**.
+6. *Optional for work/school accounts*: If you are registering an organizational mailbox, click **Grant admin consent for [Your Organization Name]** next to the Add a permission button. Personal accounts do not need admin consent.
+
+#### Step 3 — Create Client Secret
+
+1. On the left sidebar, go to **Certificates & secrets**.
+2. Click **+ New client secret**, enter a description, set a preferred expiry (e.g., 24 months), and click **Add**.
+3. **Important**: Copy the string in the **Value** column (not the Secret ID) immediately. This value is only shown once.
+
+#### Step 4 — Copy the Application (Client) ID
+
+1. Go to the **Overview** tab in the left sidebar.
+2. Copy the **Application (client) ID** value.
+3. *Note: You do **not** need the Directory (tenant) ID. The integration automatically routes authentication requests through Microsoft's `/common` endpoint, so you will only need to input the Client ID and Client Secret in Home Assistant.*
+
+#### Step 5 — Add the credentials in Home Assistant and authenticate
+
+1. In Home Assistant, you'll be prompted for **Application Credentials** when configuring the Mail and Packages integration with the Microsoft OAuth option. You can also pre-create them: **Settings → Devices & Services → ⋮ (top right) → Application Credentials → Add Application Credential**, choosing **Mail and Packages** (or the Microsoft OAuth provider it uses).
+2. Paste the **Client ID** (from Step 4) and **Client Secret** (from Step 3).
+3. Continue the Mail and Packages config flow. Home Assistant redirects you to Microsoft to authorize the connection to your mailbox.
+4. Once completed, you will be redirected back to Home Assistant to finish setup.
 
 </details>
 
