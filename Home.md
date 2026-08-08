@@ -1,35 +1,51 @@
-## About Mail and Packages integration
+# Home Assistant Mail and Packages
 
-The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) creates sensors for [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) to show a snapshot of mail and packages. It tracks packages currently in transit, packages delivered today, and USPS mail pieces — and generates a rotating GIF and grid image of USPS Informed Delivery mail for the current day.
+The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) connects locally to your email server via IMAP or OAuth2 and creates Home Assistant sensors and camera entities tracking mail and packages scheduled for delivery **today**.
 
-## How it works
+---
 
-From your instance of Home Assistant, the integration connects to the email account you supply where your shipment notifications are sent. It reviews subject lines from [supported shippers](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/wiki/Supported-Shipper-Requirements) and counts those that match known language about transit status. For USPS Informed Delivery emails, it also downloads mail images and combines them into a rotating GIF and a grid image.
+## Features
 
-**In-transit sensors** (`_delivering`) search a configurable window of past days (default: 3) so packages that shipped before today remain visible until they are delivered. **Delivered sensors** (`_delivered`) count only emails from today and reset at midnight.
+- **Package Tracking**: Per-shipper sensors for packages in transit, delivered, and exceptions.
+- **USPS Informed Delivery**: Mail piece counts, rotating GIF, and grid images of today's mail scans.
+- **Dedicated Camera Entities**: Built-in camera entities for USPS and carrier delivery images.
+- **OAuth2 Authentication**: Supports standard IMAP credentials as well as OAuth2 authentication for Gmail and Outlook/Microsoft 365.
+- **Email Forwarding**: Support for email forwarding services (e.g. SimpleLogin, AnonAddy) via forwarding headers or address lists.
+- **AI Vision Grid**: Static grid image generation (`sensor.mail_grid_image_path`) for use with AI vision models (e.g., Gemini, LLM Vision).
+- **100% Local Processing**: All processing occurs locally on your Home Assistant instance. No data leaves your network.
 
-_**Emails cannot be deleted until the next day**_. You can filter emails into a folder and configure the integration to watch that folder instead of the inbox.
+---
 
-The USPS Informed Delivery image reverts to the no-mail graphic after the first email check after midnight, local time.
+## How It Works
 
-* **All processing is done locally on your machine.**
-* **No external services are used to process your email.**
-* **No data is sent outside of your local instance of Home Assistant.**
+1. **Email Parsing**: The integration connects to your email account via IMAP/OAuth2 and searches for subject lines and body text matching [supported carriers](Supported-Shipper-Requirements).
+2. **In-Transit Sensors** (`_delivering`): Searches a configurable window of past days (default: 3) so packages shipped prior to today remain tracked until delivered.
+3. **Delivered Sensors** (`_delivered`): Counts delivery notification emails received today and resets at midnight local time.
+4. **Summary & Total Sensors**: Aggregate sensors (`sensor.mail_packages_in_transit` and `sensor.mail_packages_delivered`) combine counts across all enabled carriers (USPS, FedEx, UPS, Amazon, DHL, Walmart, etc.).
 
-#### Search Term Example
+> [!NOTE]
+> Emails cannot be deleted by the integration until the next day. To keep your primary inbox clean, you can use email rules to filter shipping emails into a dedicated folder and point the integration at that folder.
 
-Shipper | Email Address | Subject Match | Body Text Match | Tracking Number
---- | --- | --- | --- | ---
-USPS | USPSInformeddelivery@informeddelivery.usps.com | Your Daily Digest | none | n/a
-USPS | auto-reply@usps.com | Expected Delivery on | out for delivery | Subject
-USPS | auto-reply@usps.com | Item Delivered | none | n/a
+---
 
-This list is _**not**_ complete — review [const.py](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/blob/dev/custom_components/mail_and_packages/const.py) for full details.
+## Amazon & Carrier Shipping
 
-#### Amazon
+Amazon uses several third-party carriers (USPS, UPS, FedEx) as well as its own logistics network.
+- When Amazon ships via a third-party carrier, the shipment is tracked under that carrier's sensors.
+- When Amazon delivers via its own network, notifications with expected arrival dates are tracked under Amazon sensors (`sensor.mail_amazon_packages`).
+- Amazon package counts are automatically included in total package counts (`sensor.mail_packages_in_transit` and `sensor.mail_packages_delivered`).
 
-Amazon uses several of the supported shippers as well as their own contractor delivery crew. When Amazon ships through an outside carrier, the integration picks up those emails and displays the count through that shipper's sensors. When Amazon ships through an internal contractor, they provide a shipping notification with the body text "will arrive:" approximately 2–3 days before expected delivery.
+---
 
-The integration scans for Amazon emails across a configurable number of past days (default: 3). If the "deliver by:" date matches the current day the count is incremented. Amazon also provides delivered notifications for internal contractor deliveries, which are counted for today only.
+## Wiki Documentation Index
 
-**Amazon is not fully integrated into the integration's accumulative sensors.**
+| Guide | Description |
+| --- | --- |
+| [**Configuration & Email Settings**](Configuration-and-Email-Settings) | Complete setup guide for IMAP, OAuth2, folders, and scan options. |
+| [**Supported Shipper Requirements**](Supported-Shipper-Requirements) | Setup steps and notification requirements for all supported carriers. |
+| [**Mail Summary Message**](Mail-Summary-Message) | Jinja2 summary templates for Voice/TTS, sensors, and Lovelace cards. |
+| [**Notification Examples**](Notifications) | Automation examples for iOS, Android, TTS, and Home Assistant notifications. |
+| [**USPS Informed Delivery Image**](USPS-Informed-Delivery-Image) | Details on rotating GIF, static grid, and camera entities. |
+| [**Email Forwarding**](Email-Forwarding) | How to configure email forwarding (forwarding headers & address lists). |
+| [**AI Mail Summary**](AI-Mail-Summary) | Integrating the grid image sensor with AI vision models (e.g. Gemini). |
+| [**Troubleshooting**](Troubleshooting) | Common issues, debug logging, and resolution steps. |
