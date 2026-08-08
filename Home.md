@@ -18,7 +18,7 @@ The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant
 
 ## How It Works
 
-1. **Email Parsing**: The integration connects to your email account via IMAP/OAuth2 and searches for subject lines and body text matching [supported carriers](Supported-Shipper-Requirements).
+1. **Email Parsing**: The integration connects to your email account over IMAP (using password or OAuth2 authentication) and searches for subject lines and body text matching [supported carriers](Supported-Shipper-Requirements).
 2. **In-Transit Sensors** (`_delivering`): Searches a configurable window of past days (default: 3) so packages shipped prior to today remain tracked until delivered.
 3. **Delivered Sensors** (`_delivered`): Counts delivery notification emails received today and resets at midnight local time.
 4. **Summary & Total Sensors**: Aggregate sensors (`sensor.mail_packages_in_transit` and `sensor.mail_packages_delivered`) combine counts across all enabled carriers (USPS, FedEx, UPS, Amazon, DHL, Walmart, etc.).
