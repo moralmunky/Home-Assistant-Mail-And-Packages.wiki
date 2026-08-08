@@ -1,6 +1,6 @@
 # Home Assistant Mail and Packages
 
-The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) connects locally to your email server via IMAP or OAuth2 and creates Home Assistant sensors and camera entities tracking mail and packages scheduled for delivery **today**.
+The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) connects to your email server via IMAP (supporting standard password and OAuth2 authentication) to parse delivery notifications and expose mail and package tracking sensors and camera entities in Home Assistant. All processing occurs locally on your Home Assistant instance.
 
 ---
 
