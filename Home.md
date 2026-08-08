@@ -24,7 +24,7 @@ The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant
 4. **Summary & Total Sensors**: Aggregate sensors (`sensor.mail_packages_in_transit` and `sensor.mail_packages_delivered`) combine counts across all enabled carriers (USPS, FedEx, UPS, Amazon, DHL, Walmart, etc.).
 
 > [!NOTE]
-> Emails cannot be deleted by the integration until the next day. To keep your primary inbox clean, you can use email rules to filter shipping emails into a dedicated folder and point the integration at that folder.
+> The integration does not delete or modify your emails. Do not delete delivery emails on the day they arrive, as the integration needs to find them during its scans. To keep your primary inbox clean, you can use email rules to filter shipping emails into a dedicated folder and point the integration at that folder.
 
 ---
 
