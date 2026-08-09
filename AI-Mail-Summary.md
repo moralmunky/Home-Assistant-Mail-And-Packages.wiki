@@ -1,15 +1,15 @@
 # AI-Powered Mail Summary
 
-The integration generates a **grid image** (`sensor.mail_grid_image_path`) that arranges all of today's mail piece scans into a single PNG image grid. This grid image can be passed directly to vision-capable AI models to analyze envelopes, read senders and recipients, and produce a natural language summary of your incoming mail.
+The integration generates a **grid image** (`sensor.mail_grid_image_path`) that arranges today's mail piece scans into a single PNG image grid. This grid image can be passed directly to vision-capable AI models to analyze envelopes, read senders and recipients, and produce a natural language summary of your incoming mail.
 
 ---
 
-## Supported Carriers for Mail Scans
+## Supported Postal Services for Mail Scans
 
-- **USPS Informed Delivery** (`sensor.mail_usps_mail`)
-- **Deutsche Post** (`sensor.mail_post_de_mail`)
+- **USPS Informed Delivery** (`sensor.mail_usps_mail`) — United States
+- **Deutsche Post** (`sensor.mail_post_de_mail`) — Germany
 
-When mail piece images are downloaded for either carrier, the integration combines them into a single grid image referenced by `sensor.mail_grid_image_path`.
+Depending on your configured postal service, when mail piece images are downloaded, the integration combines them into a grid image referenced by `sensor.mail_grid_image_path`.
 
 ---
 
@@ -38,7 +38,7 @@ action:
       max_tokens: 150
       temperature: 0.2
       message: >-
-        These are incoming mail envelopes (USPS / Deutsche Post).
+        These are incoming mail envelopes.
         1. Identify the sender and recipient for each piece of mail visible in the image grid.
         2. Group the mail by recipient if there are multiple household members.
         3. Keep the entire response under 250 characters so it fits in a notification.
@@ -80,7 +80,7 @@ action:
       task_name: Generate Daily Mail Summary
       entity_id: ai_task.YOUR_AI_ENTITY  # Replace with your AI task entity ID
       instructions: >-
-        Examine the attached mail grid image (containing USPS and Deutsche Post envelopes) and current package sensors:
+        Examine the attached mail grid image and current package sensors:
         - Mail pieces today: {{ states('sensor.mail_usps_mail') | int(0) }}
         - Packages in transit: {{ states('sensor.mail_packages_in_transit') | int(0) }}
         - Delivered today: {{ states('sensor.mail_packages_delivered') | int(0) }}
@@ -106,6 +106,6 @@ action:
 
 Sensor | Description
 --- | ---
-`sensor.mail_grid_image_path` | Absolute filesystem path to today's collated mail grid PNG (combines `usps_mail` and `post_de_mail` scans).
+`sensor.mail_grid_image_path` | Absolute filesystem path to today's collated mail grid PNG for your configured postal service (`usps_mail` or `post_de_mail`).
 `sensor.mail_image_url` | Web URL to the rotating mail GIF.
 `camera.mail_usps_camera` | Built-in camera entity showing mail scans.
