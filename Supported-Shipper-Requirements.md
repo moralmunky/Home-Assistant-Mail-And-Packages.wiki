@@ -11,6 +11,7 @@ Shipper | Setup Required
 [**UPS My Choice**](https://www.ups.com/us/en/services/tracking/mychoice.page) | Create a My Choice account and enable all email notifications. | <img src="https://github.com/moralmunky/Home-Assistant-Mail-And-Packages/raw/master/docs/UPS_My_Choice_Notifications.jpg" alt="UPS My Choice notification settings." width="350"/>
 [**Amazon**](https://www.amazon.com) | Enable shipping and delivery email notifications on your Amazon account. For packages shipped by Amazon's own contractors, see [Email Forwarding](Email-Forwarding).
 [**Walmart**](https://www.walmart.com) | Enable shipping and delivery email notifications on your Walmart account.
+[**The Home Depot**](https://www.homedepot.com/) | Enable shipping and delivery email notifications on your Home Depot account.
 [**Canada Post**](https://www.canadapost-postescanada.ca/) | Enable email delivery notifications on your Canada Post account.
 [**Purolator**](https://www.purolator.com/) | Enable email shipping and delivery notifications on your Purolator account.
 [**Intelcom / Dragonfly**](https://intelcom.ca/) | Enable shipping and delivery email notifications.
