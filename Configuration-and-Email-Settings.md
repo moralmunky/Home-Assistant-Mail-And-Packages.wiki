@@ -55,13 +55,13 @@ Scanning Interval (minutes) | How often the integration checks for new emails.
 Time before connection timeout (seconds) | Increase this if your mail provider has a slow connection.
 Image Duration (seconds) | How long each USPS Informed Delivery image is shown in the rotating GIF.
 Create MP4 from GIF | Generate an MP4 version of the USPS Informed Delivery image.
-Allow external image use | Copy the image to `/config/www/mail_and_packages/` so it is accessible for use in iOS and Android notifications.
+Allow external image use *(Deprecated)* | Legacy option to copy the image to `/config/www/mail_and_packages/`. Deprecated in favor of direct authenticated streaming via Home Assistant's secure image endpoint.
 
 ##### Privacy / Security Note
-Files stored in the `www` Home Assistant folder are [publicly accessible](https://www.home-assistant.io/integrations/http/#hosting-files) unless you have taken additional security measures. For increased security, the USPS Informed Delivery image is given a random filename by default. Two sensors expose this path:
+Images are securely served directly from internal storage using Home Assistant's signed image endpoint (`/api/mail_and_packages/image/...`) without copying files to the public `www` directory. Two sensors expose the path:
 
 * `sensor.mail_image_system_path` — local filesystem path, for use with local file cameras and automations.
-* `sensor.mail_image_url` — a web-accessible URL, built from your Home Assistant `External URL`, `Internal URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL (whichever is available). Requires `Allow external image use` to be enabled.
+* `sensor.mail_image_url` — provides `image_url` in its `extra_state_attributes`, containing a secure, signed URL (or legacy URL if `allow_external` is enabled). Built using your configured `External URL`, `Internal URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL.
 
 ## Email Provider Notes
 

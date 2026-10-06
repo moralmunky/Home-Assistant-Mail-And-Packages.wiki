@@ -134,7 +134,7 @@ action:
 ---
 
 ## Notes & Troubleshooting
-
-- **Camera Attachments**: Utilizing `camera.mail_usps_camera` via `entity_id` (iOS) or `/api/camera_proxy/camera.mail_usps_camera` (Android) provides instant local image attachments without needing external internet-accessible URLs.
-- **External URL Fallback**: If your phone is off local Wi-Fi and not connected via Nabu Casa / VPN, you can use `url: "{{ states('sensor.mail_image_url') }}"` for image attachments (requires `External_URL` or `Internal_URL` to be configured in Home Assistant general settings).
-- Replace `notify.mobile_app_your_phone` with your actual Home Assistant notification device entity.
+ 
+ - **Camera Attachments (Recommended)**: Utilizing `camera.mail_usps_camera` via `entity_id` (iOS) or `/api/camera_proxy/camera.mail_usps_camera` (Android) provides instant local image attachments without needing external internet-accessible URLs.
+ - **External URL / Remote Attachment**: You can attach the signed image URL using `url: "{{ state_attr('sensor.mail_image_url', 'image_url') }}"`. This URL is cryptographically signed with Home Assistant's token and valid for 24 hours (requires `External_URL` or `Internal_URL` to be configured in Home Assistant general settings).
+ - Replace `notify.mobile_app_your_phone` with your actual Home Assistant notification device entity.

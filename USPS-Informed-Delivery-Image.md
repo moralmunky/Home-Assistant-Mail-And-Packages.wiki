@@ -24,21 +24,24 @@ Instead of exposing images publicly via `www/` or configuring external image URL
 
 See [Notifications Wiki](Notifications) for complete automation examples.
 
-## Option 1: Image URL Sensor (Legacy / Webhooks)
+## Option 1: Image URL Sensor (Secure Signed URL)
 
-Use `sensor.mail_image_url` when an internet-accessible URL is needed — for example, in iOS/Android push notifications sent via the Companion App.
+The `sensor.mail_image_url` entity provides access to today's Informed Delivery scan:
+* **`image_url` State Attribute (Recommended)**: Holds the complete, secure signed URL (e.g., `https://<your-ha-instance>/api/mail_and_packages/image/<entry_id>/<image>?authSig=...`). URLs are cryptographically signed using Home Assistant authentication and automatically expire after 24 hours. Access it in templates using:
+  ```jinja2
+  {{ state_attr('sensor.mail_image_url', 'image_url') }}
+  ```
+* **Sensor State**: Because Home Assistant limits entity states to 255 characters, the sensor state contains the image filename (or the legacy URL if short enough). Always use the `image_url` attribute for full URL access.
+
+> **Note on "Allow external image use" (Deprecated):**
+> Previously, external access required copying images to `/config/www/mail_and_packages/` (unauthenticated). This is now deprecated and no longer required. Images are streamed securely on demand from integration storage with signature verification.
 
 **Requirements:**
-* **Allow external image use** must be enabled in the integration options.
-* A `Internal URL`, `External URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL must be configured in Home Assistant's general settings. The integration uses whichever is available, preferring External URL first.
+* A configured `Internal URL`, `External URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL in Home Assistant general settings.
 
 **Where to use it:**
 * [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
-* [iOS and Android push notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments)
-
-#### Privacy / Security Note
-
-Files stored in the `www` Home Assistant folder are publicly accessible unless you have taken additional security measures outside of Home Assistant. For increased security, the USPS Informed Delivery image is given a random filename by default.
+* [iOS and Android push notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments) (or use `camera.mail_usps_camera`)
 
 ## Option 2: File Path Sensor
 
