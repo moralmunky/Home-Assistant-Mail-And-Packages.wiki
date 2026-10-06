@@ -2,7 +2,7 @@ Jump to: [Getting the image](#getting-the-image) | [Displaying the image](#displ
 
 # Getting the image
 
-## Built-in Camera Entity
+## Built-in Camera Entity (Recommended)
 
 The integration automatically creates a **USPS camera entity** (`camera.mail_usps_camera`) that serves the current Informed Delivery GIF directly. No manual setup is required — the camera is available as soon as the integration is configured and an Informed Delivery email has been processed.
 
@@ -10,7 +10,21 @@ You can use this camera entity directly in any Lovelace card that supports camer
 
 > **Note:** The camera entity is enabled by default. If you don't see it, check **Settings** → **Devices & services** → **Integrations** → **Mail and Packages** → **entities** to confirm it is enabled.
 
-## Option 1: Image URL Sensor
+### Using Camera Proxy in Notifications (Recommended)
+
+Instead of exposing images publicly via `www/` or configuring external image URLs, modern Home Assistant notifications can use Home Assistant's built-in authenticated camera proxy:
+
+* **iOS Companion App**: Attach via `entity_id: camera.mail_usps_camera`.
+* **Android Companion App**: Attach via `image: "/api/camera_proxy/camera.mail_usps_camera"`.
+
+**Benefits of using the camera proxy:**
+* **No `www` file copying required**: You do not need to enable "Allow external image use".
+* **Secure and authenticated**: Images are authenticated and token-signed by Home Assistant, rather than placed in an unauthenticated public `/local/` directory.
+* **Works seamlessly with Nabu Casa / Remote UI**: No manual external URL or base URL configuration required.
+
+See [Notifications Wiki](Notifications) for complete automation examples.
+
+## Option 1: Image URL Sensor (Legacy / Webhooks)
 
 Use `sensor.mail_image_url` when an internet-accessible URL is needed — for example, in iOS/Android push notifications sent via the Companion App.
 
