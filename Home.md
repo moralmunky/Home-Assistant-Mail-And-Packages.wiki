@@ -48,4 +48,5 @@ Amazon uses several third-party carriers (USPS, UPS, FedEx) as well as its own l
 | [**USPS Informed Delivery Image**](USPS-Informed-Delivery-Image) | Details on rotating GIF, static grid, and camera entities. |
 | [**Email Forwarding**](Email-Forwarding) | How to configure email forwarding (forwarding headers & address lists). |
 | [**AI Mail Summary**](AI-Mail-Summary) | Integrating the grid image sensor with AI vision models (e.g. Gemini). |
+| [**Multiple Mailboxes & Summary**](Multiple-Mailboxes-and-Summary) | Managing multiple email accounts and the "All mailboxes" deduplicated summary. |
 | [**Troubleshooting**](Troubleshooting) | Common issues, debug logging, and resolution steps. |
