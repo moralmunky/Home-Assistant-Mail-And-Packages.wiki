@@ -197,8 +197,10 @@ While the app's **Publishing status** is **Testing** (with External user type), 
 - **"It keeps asking me to re-authenticate every week."** Your app is in **Testing**, where Google expires refresh tokens after **7 days**. Go to **Audience → Publish app** to move it to **In production**.
 - **"Google says the app isn't verified."** Expected for personal use. During consent, click **Advanced → Continue**. You only need formal verification to publish the app to other users.
 - **"There's no 'Get started' button."** You're reusing a Google Cloud project whose Auth Platform is already configured (common if you also use another Google-OAuth Home Assistant integration). Skip straight to the **Data Access** / **Audience** / **Clients** pages — there's nothing to "get started."
+- **"Google says Error 403: access_denied."** The app is still in **Testing** and the account you are signing in with was not added as a test user. Go to **Audience → Test users** and add the email address, or publish the app to **In production**.
 - **"The Gmail scope isn't in the list."** You skipped **Step 2** — enable the **Gmail API** first, then the scope becomes available on the Data Access page.
-- **"Redirect URI mismatch."** The redirect URI in your OAuth client must exactly match the one Home Assistant uses (`https://my.home-assistant.io/redirect/oauth` for My Home Assistant). Your HA instance must be reachable over HTTPS on a public domain.
+- **"Redirect URI mismatch / Error 400."** The redirect URI in your OAuth client must exactly match the one Home Assistant uses (`https://my.home-assistant.io/redirect/oauth` for My Home Assistant).
+- **"You signed in, but ... refused mail (IMAP) access."** The email address entered as the username in Home Assistant must match the account you signed into during the OAuth prompt. Additionally, ensure IMAP access is enabled in your Gmail settings.
 
 ---
 
@@ -245,7 +247,7 @@ Mail and Packages connects to your mailbox over **IMAP**. For Hotmail, Outlook, 
 2. Click **+ New registration**.
 3. **Name**: Enter a recognizable name (e.g., `Home Assistant Mail`).
 4. **Supported account types**: Select **"Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)"**.
-   *   *Note: This is required to support `@live.com`, `@hotmail.com`, and `@outlook.com` addresses.*
+   *   *Note: This is required because Mail and Packages authenticates via Microsoft's shared `/common` endpoint. Single tenant apps will fail with `AADSTS50194`.*
 5. **Redirect URI**: Select **Web** from the dropdown and enter:
    ```
    https://my.home-assistant.io/redirect/oauth
@@ -282,6 +284,24 @@ Mail and Packages connects to your mailbox over **IMAP**. For Hotmail, Outlook, 
 2. Paste the **Client ID** (from Step 4) and **Client Secret** (from Step 3).
 3. Continue the Mail and Packages config flow. Home Assistant redirects you to Microsoft to authorize the connection to your mailbox.
 4. Once completed, you will be redirected back to Home Assistant to finish setup.
+
+---
+
+#### Common gotchas & Troubleshooting
+
+- **Microsoft says `AADSTS50194`: "is not configured as a multi-tenant application"**  
+  The app registration was set to a single tenant. Mail and Packages signs in through Microsoft's shared `/common` endpoint. Go to **Authentication** in the Azure/Entra portal and set **Supported account types** to multitenant (Accounts in any organizational directory).
+- **Microsoft says `AADSTS50011`: The reply URL specified in the request does not match**  
+  Verify that the redirect URI is added under the **Web** platform (not SPA or Mobile) and exactly matches `https://my.home-assistant.io/redirect/oauth`.
+- **Microsoft says "Need admin approval"**  
+  For work/school organizational accounts, an IT administrator must grant admin consent for the app's requested delegated permissions (`IMAP.AccessAsUser.All`).
+- **Microsoft says `AADSTS7000215`: Invalid client secret**  
+  The **Secret ID** was copied instead of the secret **Value**, or the secret expired. Generate a new client secret under **Certificates & secrets**, copy the **Value** immediately, and update the application credentials in Home Assistant.
+- **"You signed in, but ... refused mail (IMAP) access"**  
+  1. The email address entered as the username in Home Assistant does not match the account you signed into during the Microsoft prompt.  
+  2. IMAP is disabled for the mailbox. For Microsoft 365 / Exchange mailboxes, an admin may need to turn on IMAP in the [Exchange admin center](https://admin.exchange.microsoft.com/) under **Recipients → Mailboxes → [Mailbox] → Email apps settings → IMAP**.
+- **`my.home-assistant.io` asks for an address**  
+  Enter your Home Assistant instance URL once; the browser will remember it for future redirects.
 
 </details>
 
