@@ -102,7 +102,7 @@ action:
 
 ## Requirements & Sensor Reference
 
-- **Allow External Image Use**: Must be enabled in the integration options (**Settings** → **Devices & services** → **Mail and Packages** → **Options**) so the grid image PNG is written to the local `www/` directory.
+- **Image Storage**: The grid image PNG is written directly to the managed entry storage directory (`<config_dir>/mail_and_packages/<entry_id>/`). Local vision models and tools can read this image directly using the filesystem path provided by `sensor.mail_grid_image_path`.
 
 Sensor | Description
 --- | ---

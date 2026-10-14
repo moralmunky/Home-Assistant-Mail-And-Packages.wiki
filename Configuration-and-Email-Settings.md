@@ -57,9 +57,26 @@ Image Duration (seconds) | How long each USPS Informed Delivery image is shown i
 Create MP4 from GIF | Generate an MP4 version of the USPS Informed Delivery image.
 Allow external image use *(Deprecated)* | Legacy option to copy the image to `/config/www/mail_and_packages/`. Deprecated in favor of direct authenticated streaming via Home Assistant's secure image endpoint.
 
-##### Privacy / Security Note
-Images are securely served directly from internal entry-scoped storage (`mail_and_packages/<entry_id>/`) using Home Assistant's signed image endpoint (`/api/mail_and_packages/image/...`) without copying files to the public `www` directory. Two sensors expose the path:
+### Image Storage & Security Architecture
 
+#### Where Images Are Stored
+Images and generated media (USPS rotating GIFs, shipper delivery photos, MP4s, and AI vision grids) are automatically stored inside an **entry-scoped directory** in your Home Assistant configuration directory:
+```text
+<config_dir>/mail_and_packages/<entry_id>/
+```
+*(e.g., `/config/mail_and_packages/01JABCD1234EFGH.../`)*
+
+#### Why Images Are Stored Here
+1. **Multi-Account & Multi-Instance Isolation**: Each configured mailbox entry receives its own private storage folder scoped by its unique `entry_id`. This prevents mail scans, package delivery pictures, and filenames from colliding or overwriting each other when multiple mailboxes or accounts are configured.
+2. **Security & Privacy (Eliminating Public `/www/` Exposure)**: Previously, images copied to `/config/www/` were served via Home Assistant's `/local/` static file endpoint, making personal mail scans and delivery photos accessible to anyone without authentication. Storing them inside entry-scoped directories keeps them completely private and inaccessible via the static web root.
+3. **Secure Serving via Signed URLs & Camera Proxies**: Media is served on-demand via Home Assistant's secure camera proxy (`/api/camera_proxy/...`) or authenticated API endpoint (`/api/mail_and_packages/image/<entry_id>/<filename>`) using time-limited cryptographic tokens (`async_sign_path`), preventing unauthenticated scraping.
+4. **Clean Lifecycle & Automated Cleanup**: When a Mail and Packages configuration entry is removed from Home Assistant, its corresponding `<entry_id>` storage folder is automatically purged from the filesystem.
+
+#### Deprecation Notice: Custom Storage Path & External Image Copying
+* **Custom Storage Path (`storage`)**: Deprecated and will be removed in a future release. Images are automatically managed in the entry-scoped directory. A repair issue will notify users if an old custom path is configured.
+* **Allow External Image Use (`allow_external`)**: Deprecated. You no longer need to copy files to `/config/www/` to use them in push notifications; use the built-in camera proxy or signed URL sensors instead.
+
+Two sensors expose image references:
 * `sensor.mail_image_system_path` — local filesystem path. Provides `image_path` in its state attributes (`state_attr('sensor.mail_image_system_path', 'image_path')`) containing the complete untruncated path for use with automations, scripts, and local file cameras.
 * `sensor.mail_image_url` — provides `image_url` in its `extra_state_attributes`, containing a secure, signed URL (or legacy URL if `allow_external` is enabled). Built using your configured `External URL`, `Internal URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL.
 

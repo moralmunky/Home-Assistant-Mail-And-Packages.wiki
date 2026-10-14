@@ -43,9 +43,30 @@ The `sensor.mail_image_url` entity provides access to today's Informed Delivery 
 * [Mail and Packages Custom Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card)
 * [iOS and Android push notifications](https://companion.home-assistant.io/docs/notifications/notification-attachments) (or use `camera.mail_usps_camera`)
 
+## Image Storage Location & Architecture
+
+### Where Images Are Stored
+Images and generated mail GIFs are stored in an entry-scoped directory inside your Home Assistant config folder:
+```text
+<config_dir>/mail_and_packages/<entry_id>/
+```
+*(e.g., `/config/mail_and_packages/01JABCD1234EFGH.../`)*
+
+### Why Images Are Stored Here
+1. **Multi-Account Isolation**: Scoping storage to the integration `entry_id` ensures multiple configured mailboxes have private folders and never overwrite each other's mail scans or delivery photos.
+2. **Privacy by Default**: Previously, images placed in `/config/www/` were served publicly by Home Assistant without authentication. Storing them inside entry-scoped directories keeps them outside the unauthenticated static web root.
+3. **Signed URLs & Authenticated Proxies**: Images are streamed securely via the camera proxy (`camera.mail_usps_camera`) or via Home Assistant's authenticated signed image endpoint (`/api/mail_and_packages/image/<entry_id>/<filename>`) using cryptographic tokens that expire after 24 hours.
+4. **Automated Lifecycle Cleanup**: Removing an account integration entry automatically purges its corresponding image directory from disk.
+
+### Deprecations
+* **Custom Storage Location (`storage`)**: Deprecated. Images are automatically managed in the entry-scoped directory.
+* **Allow External Image Use (`allow_external`)**: Deprecated. Files no longer need to be copied into the public `www/` folder; use camera entities or signed URL attributes instead.
+
+---
+
 ## Option 2: File Path Sensor
 
-`sensor.mail_image_system_path` exposes the local filesystem path to the current GIF. Use this when you need to reference the file directly on the host (e.g. for local-only integrations or automations that move/copy the file).
+`sensor.mail_image_system_path` exposes the local filesystem path to the current GIF within the managed entry directory. Use this when you need to reference the file directly on the host (e.g. for local-only integrations or automations that move/copy the file).
 
 * **`image_path` State Attribute (Recommended)**: Holds the complete, untruncated local filesystem path. Access it in templates using:
   ```jinja2
