@@ -47,6 +47,12 @@ The `sensor.mail_image_url` entity provides access to today's Informed Delivery 
 
 `sensor.mail_image_system_path` exposes the local filesystem path to the current GIF. Use this when you need to reference the file directly on the host (e.g. for local-only integrations or automations that move/copy the file).
 
+* **`image_path` State Attribute (Recommended)**: Holds the complete, untruncated local filesystem path. Access it in templates using:
+  ```jinja2
+  {{ state_attr('sensor.mail_image_system_path', 'image_path') }}
+  ```
+* **Sensor State**: Home Assistant limits entity states to 255 characters. If the full path exceeds 255 characters, the sensor state falls back to just the image filename. Always use the `image_path` attribute to access the full path safely in automations and scripts.
+
 ---
 
 # Displaying the image

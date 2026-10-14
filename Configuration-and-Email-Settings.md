@@ -58,9 +58,9 @@ Create MP4 from GIF | Generate an MP4 version of the USPS Informed Delivery imag
 Allow external image use *(Deprecated)* | Legacy option to copy the image to `/config/www/mail_and_packages/`. Deprecated in favor of direct authenticated streaming via Home Assistant's secure image endpoint.
 
 ##### Privacy / Security Note
-Images are securely served directly from internal storage using Home Assistant's signed image endpoint (`/api/mail_and_packages/image/...`) without copying files to the public `www` directory. Two sensors expose the path:
+Images are securely served directly from internal entry-scoped storage (`mail_and_packages/<entry_id>/`) using Home Assistant's signed image endpoint (`/api/mail_and_packages/image/...`) without copying files to the public `www` directory. Two sensors expose the path:
 
-* `sensor.mail_image_system_path` — local filesystem path, for use with local file cameras and automations.
+* `sensor.mail_image_system_path` — local filesystem path. Provides `image_path` in its state attributes (`state_attr('sensor.mail_image_system_path', 'image_path')`) containing the complete untruncated path for use with automations, scripts, and local file cameras.
 * `sensor.mail_image_url` — provides `image_url` in its `extra_state_attributes`, containing a secure, signed URL (or legacy URL if `allow_external` is enabled). Built using your configured `External URL`, `Internal URL`, or [Nabu Casa](https://www.nabucasa.com/) remote UI URL.
 
 ## Email Provider Notes
