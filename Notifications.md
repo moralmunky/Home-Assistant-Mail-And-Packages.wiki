@@ -4,6 +4,17 @@ Automate notifications when mail or packages are scheduled for delivery today. N
 
 ---
 
+## Amazon Delivery Codes and Attempted Deliveries
+
+Two Amazon recipes have their own page, [Amazon Delivery Confirmations](Amazon-Delivery-Confirmations):
+
+- **Delivery code reminder** — announce the one-time password a driver needs, at the start of its delivery window (with a conditional dashboard card that shows the code only while it is needed).
+- **Attempted delivery alert** — get notified when a delivery was attempted, with a dashboard card that clears itself once that order is delivered.
+
+That page also covers exception tracking-number matching and the daily (midnight) reset behavior for delivery confirmations.
+
+---
+
 ## Mobile App Notifications (iOS & Android)
 
 This automation triggers when mail or package counts change and sends a push notification to your phone with an embedded image scan of today's mail.
@@ -124,7 +135,7 @@ action:
       message: >-
         {% set mail = states('sensor.mail_usps_mail') | int(0) %}
         {% set packages = states('sensor.mail_packages_in_transit') | int(0) %}
-        Good morning! You have 
+        Good morning! You have
         {%- if mail > 0 %}{{ mail }} piece{{ 's' if mail != 1 }} of mail{% endif %}
         {%- if mail > 0 and packages > 0 %} and {% endif %}
         {%- if packages > 0 %}{{ packages }} package{{ 's' if packages != 1 }} in transit{% endif %}
@@ -134,7 +145,7 @@ action:
 ---
 
 ## Notes & Troubleshooting
- 
+
  - **Camera Attachments (Recommended)**: Utilizing `camera.mail_usps_camera` via `entity_id` (iOS) or `/api/camera_proxy/camera.mail_usps_camera` (Android) provides instant local image attachments without needing external internet-accessible URLs.
  - **External URL / Remote Attachment**: You can attach the signed image URL using `url: "{{ state_attr('sensor.mail_image_url', 'image_url') }}"`. This URL is cryptographically signed with Home Assistant's token and valid for 24 hours (requires `External_URL` or `Internal_URL` to be configured in Home Assistant general settings).
  - Replace `notify.mobile_app_your_phone` with your actual Home Assistant notification device entity.

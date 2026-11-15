@@ -7,6 +7,7 @@ The [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant
 ## Features
 
 - **Package Tracking**: Per-shipper sensors for packages in transit, delivered, and exceptions.
+- **Delivery Confirmations**: Amazon one-time-password delivery codes, attempted (missed) delivery detection, and exception tracking numbers you can match to a later delivery — see [Amazon Delivery Confirmations](Amazon-Delivery-Confirmations).
 - **USPS Informed Delivery**: Mail piece counts, rotating GIF, and grid images of today's mail scans.
 - **Dedicated Camera Entities**: Built-in camera entities for USPS and carrier delivery images.
 - **OAuth2 Authentication**: Supports standard IMAP credentials as well as OAuth2 authentication for Gmail and Outlook/Microsoft 365.
@@ -45,6 +46,7 @@ Amazon uses several third-party carriers (USPS, UPS, FedEx) as well as its own l
 | [**Supported Shipper Requirements**](Supported-Shipper-Requirements) | Setup steps and notification requirements for all supported carriers. |
 | [**Mail Summary Message**](Mail-Summary-Message) | Jinja2 summary templates for Voice/TTS, sensors, and Lovelace cards. |
 | [**Notification Examples**](Notifications) | Automation examples for iOS, Android, TTS, and Home Assistant notifications. |
+| [**Amazon Delivery Confirmations**](Amazon-Delivery-Confirmations) | Amazon delivery-code (OTP) sensors and recipes, attempted-delivery alerts and cards that clear on delivery, and exception matching. |
 | [**USPS Informed Delivery Image**](USPS-Informed-Delivery-Image) | Details on rotating GIF, static grid, and camera entities. |
 | [**Email Forwarding**](Email-Forwarding) | How to configure email forwarding (forwarding headers & address lists). |
 | [**AI Mail Summary**](AI-Mail-Summary) | Integrating the grid image sensor with AI vision models (e.g. Gemini). |

@@ -57,6 +57,20 @@ Image Duration (seconds) | How long each USPS Informed Delivery image is shown i
 Create MP4 from GIF | Generate an MP4 version of the USPS Informed Delivery image.
 Allow external image use *(Deprecated)* | Legacy option to copy the image to `/config/www/mail_and_packages/`. Deprecated in favor of direct authenticated streaming via Home Assistant's secure image endpoint.
 
+### Delivery-confirmation and Amazon code sensors
+
+The **Sensor List** also controls the delivery-confirmation sensors. They are opt-in — tick them under **Configure** or they will not be created:
+
+| Sensor | What it gives you |
+| --- | --- |
+| **Mail Amazon OTP Code** (`sensor.mail_amazon_otp_code`) | Count of today's deliveries that need a one-time password, with `code`, `order`, `delivery_date`, `delivery_window`, `delivery_window_start`, and `delivery_window_end` attributes |
+| **Mail Amazon Delivery Code** (`sensor.mail_amazon_delivery_code`) | Today's first delivery code as a plain string |
+| **Mail Amazon Delivery Window Start / End** (`sensor.mail_amazon_delivery_window_start` / `sensor.mail_amazon_delivery_window_end`) | The delivery window bounds as `timestamp` sensors, for use as a `time` trigger |
+| **Mail Amazon Attempted** (`sensor.mail_amazon_attempted`) | Count of today's "Delivery attempted" emails, with the attempted order numbers on its `order` attribute |
+| Exception sensors (USPS, UPS, FedEx, Walmart, Home Depot, PostNL, Amazon) | Their own exception tracking numbers on the `tracking_#` attribute (order numbers for Amazon), so templates can match an exception to a later delivery; exception numbers never set or override the delivering counts |
+
+Recipes for these sensors — the delivery-code automation and card, and the attempted-delivery alert and card that clears on delivery — are on [Amazon Delivery Confirmations](Amazon-Delivery-Confirmations). Which carriers support which part is in the [Delivery Confirmation Support Matrix](Supported-Shipper-Requirements#delivery-confirmation-support-matrix).
+
 ### Image Storage & Security Architecture
 
 #### Where Images Are Stored
@@ -306,18 +320,18 @@ Mail and Packages connects to your mailbox over **IMAP**. For Hotmail, Outlook, 
 
 #### Common gotchas & Troubleshooting
 
-- **Microsoft says `AADSTS50194`: "is not configured as a multi-tenant application"**  
+- **Microsoft says `AADSTS50194`: "is not configured as a multi-tenant application"**
   The app registration was set to a single tenant. Mail and Packages signs in through Microsoft's shared `/common` endpoint. Go to **Authentication** in the Azure/Entra portal and set **Supported account types** to multitenant (Accounts in any organizational directory).
-- **Microsoft says `AADSTS50011`: The reply URL specified in the request does not match**  
+- **Microsoft says `AADSTS50011`: The reply URL specified in the request does not match**
   Verify that the redirect URI is added under the **Web** platform (not SPA or Mobile) and exactly matches `https://my.home-assistant.io/redirect/oauth`.
-- **Microsoft says "Need admin approval"**  
+- **Microsoft says "Need admin approval"**
   For work/school organizational accounts, an IT administrator must grant admin consent for the app's requested delegated permissions (`IMAP.AccessAsUser.All`).
-- **Microsoft says `AADSTS7000215`: Invalid client secret**  
+- **Microsoft says `AADSTS7000215`: Invalid client secret**
   The **Secret ID** was copied instead of the secret **Value**, or the secret expired. Generate a new client secret under **Certificates & secrets**, copy the **Value** immediately, and update the application credentials in Home Assistant.
-- **"You signed in, but ... refused mail (IMAP) access"**  
-  1. The email address entered as the username in Home Assistant does not match the account you signed into during the Microsoft prompt.  
+- **"You signed in, but ... refused mail (IMAP) access"**
+  1. The email address entered as the username in Home Assistant does not match the account you signed into during the Microsoft prompt.
   2. IMAP is disabled for the mailbox. For Microsoft 365 / Exchange mailboxes, an admin may need to turn on IMAP in the [Exchange admin center](https://admin.exchange.microsoft.com/) under **Recipients → Mailboxes → [Mailbox] → Email apps settings → IMAP**.
-- **`my.home-assistant.io` asks for an address**  
+- **`my.home-assistant.io` asks for an address**
   Enter your Home Assistant instance URL once; the browser will remember it for future redirects.
 
 </details>
