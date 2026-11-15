@@ -84,7 +84,7 @@ action:
         - Mail pieces today: {{ states('sensor.mail_usps_mail') | int(0) }}
         - Packages in transit: {{ states('sensor.mail_packages_in_transit') | int(0) }}
         - Delivered today: {{ states('sensor.mail_packages_delivered') | int(0) }}
-        
+
         Summarize incoming senders and package deliveries in under 250 characters.
       attachments:
         - media_content_id: >-

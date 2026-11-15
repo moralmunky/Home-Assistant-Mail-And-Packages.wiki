@@ -55,4 +55,3 @@ This occurs when the total time taken to log in and query all enabled carriers o
 
 4. **Reduce the Days-Back Search Window**:
    - Lower the number of days back searched (if configured above the default) to reduce the date range scanned during queries.
-
